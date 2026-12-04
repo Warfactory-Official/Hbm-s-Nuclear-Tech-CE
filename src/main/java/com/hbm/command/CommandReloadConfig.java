@@ -16,6 +16,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.TextComponentString;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.util.text.TextFormatting;
 import org.jetbrains.annotations.NotNull;
 
@@ -40,16 +41,16 @@ public abstract class CommandReloadConfig extends CommandBase {
         }
 
         if("list".equals(operator)) {
-            sender.sendMessage(new TextComponentString(TextFormatting.RED + getTitle()));
+            sender.sendMessage(new TextComponentTranslation("command.hbm.reload.title", getTitle()));
             for(Entry<String, ConfigWrapper> line : getConfigMap().entrySet()) {
-                sender.sendMessage(new TextComponentString("  " + TextFormatting.GOLD + line.getKey() + ": " + TextFormatting.YELLOW + line.getValue().value));
+                sender.sendMessage(new TextComponentTranslation("command.hbm.reload.entry", line.getKey(), line.getValue().value));
             }
             return;
         }
 
         if("reload".equals(operator)) {
             reload();
-            sender.sendMessage(new TextComponentString(TextFormatting.YELLOW + "Variables loaded from config file."));
+            sender.sendMessage(new TextComponentTranslation("command.hbm.reload.loaded"));
             return;
         }
 
@@ -60,7 +61,7 @@ public abstract class CommandReloadConfig extends CommandBase {
         if("get".equals(operator)) {
             ConfigWrapper wrapper = getConfigMap().get(key);
             if(wrapper == null) throw new CommandException("Key does not exist.");
-            sender.sendMessage(new TextComponentString(TextFormatting.GOLD + key + ": " + TextFormatting.YELLOW + wrapper.value));
+            sender.sendMessage(new TextComponentTranslation("command.hbm.reload.value", key, wrapper.value));
             return;
         }
 
@@ -75,7 +76,7 @@ public abstract class CommandReloadConfig extends CommandBase {
             try {
                 wrapper.update(value);
                 refresh();
-                sender.sendMessage(new TextComponentString(TextFormatting.YELLOW + "Value updated."));
+                sender.sendMessage(new TextComponentTranslation("command.hbm.reload.updated"));
             } catch(Exception ex) {
                 throw new CommandException("Error parsing type for " + wrapper.value.getClass().getSimpleName() + ": " + ex.getLocalizedMessage());
             }

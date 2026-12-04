@@ -1,6 +1,7 @@
 package com.hbm.items.special;
 
 import com.hbm.entity.mob.EntityDuck;
+import com.hbm.util.I18nUtil;
 import com.hbm.entity.mob.EntityHunterChopper;
 import com.hbm.entity.mob.EntityUFO;
 import com.hbm.entity.mob.botprime.EntityBOTPrimeHead;
@@ -151,11 +152,11 @@ public class ItemChopper extends Item {
 	@Override
 	public void addInformation(ItemStack stack, World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
 		if(this == ModItems.spawn_worm) {
-			tooltip.add("Without a player in survival mode");
-			tooltip.add("to target, he struggles around a lot.");
+			tooltip.add(I18nUtil.resolveKey("tooltip.without_a_player_in_survival_mode"));
+			tooltip.add(I18nUtil.resolveKey("tooltip.to_target_he_struggles_around_a_lot"));
 			tooltip.add("");
-			tooltip.add("He's doing his best so please show him");
-			tooltip.add("some consideration.");
+			tooltip.add(I18nUtil.resolveKey("tooltip.he_s_doing_his_best_so_please_show_him"));
+			tooltip.add(I18nUtil.resolveKey("tooltip.some_consideration"));
 		}
 	}
 }

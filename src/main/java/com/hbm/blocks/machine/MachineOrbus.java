@@ -76,7 +76,7 @@ public class MachineOrbus extends BlockDummyable implements IPersistentInfoProvi
 				FluidType type = identifier.getType(world, pos[0], pos[1], pos[2], player.getHeldItem(hand));
 				tank.tankNew.setTankType(type);
 				tank.markDirty();
-				player.sendMessage(new TextComponentString("Changed type to ")
+				player.sendMessage(new TextComponentTranslation("chat.changedTypeTo")
 						.setStyle(new Style().setColor(TextFormatting.YELLOW))
 						.appendSibling(new TextComponentTranslation(type.getConditionalName()))
 						.appendSibling(new TextComponentString("!")));

@@ -1,6 +1,7 @@
 package com.hbm.blocks.generic;
 
 import com.hbm.blocks.ModBlocks;
+import com.hbm.util.I18nUtil;
 import com.hbm.blocks.bomb.BlockTaint;
 import com.hbm.explosion.ExplosionThermo;
 import net.minecraft.block.Block;
@@ -41,7 +42,7 @@ public class RedBarrel extends BaseBarrel {
 
     @Override
     public void addInformation(ItemStack stack, World player, List<String> tooltip, ITooltipFlag advanced) {
-        tooltip.add("Static fluid barrel");
+        tooltip.add(I18nUtil.resolveKey("tooltip.static_fluid_barrel"));
     }
 
     @Override

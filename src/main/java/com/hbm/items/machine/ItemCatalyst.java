@@ -1,6 +1,7 @@
 package com.hbm.items.machine;
 
 import com.hbm.items.ModItems;
+import com.hbm.util.I18nUtil;
 import com.hbm.lib.Library;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.item.Item;
@@ -47,8 +48,8 @@ public class ItemCatalyst extends Item {
 	
 	@Override
 	public void addInformation(ItemStack stack, World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
-        tooltip.add("Adds spice to the core.");
-        tooltip.add("Look at all those colors!");
+        tooltip.add(I18nUtil.resolveKey("tooltip.adds_spice_to_the_core"));
+        tooltip.add(I18nUtil.resolveKey("tooltip.look_at_all_those_colors"));
     }
 	
 	public static long getPowerAbs(ItemStack stack) {

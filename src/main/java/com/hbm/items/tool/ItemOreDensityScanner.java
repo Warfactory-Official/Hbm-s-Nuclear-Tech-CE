@@ -55,7 +55,7 @@ public class ItemOreDensityScanner extends Item {
         int tier = BedrockOre.getTier(totalLevel);
         FluidStack boreFluid = BedrockOre.getBoreFluid(totalLevel);
 
-        TextComponentString summary = new TextComponentString("Tier " + tier);
+        TextComponentTranslation summary = new TextComponentTranslation("item.ore_density_scanner.tier", tier);
         if(boreFluid != null) {
             summary.appendText(" - " + boreFluid.fill + "mB ")
                     .appendSibling(new TextComponentTranslation(boreFluid.type.getTranslationKey()));

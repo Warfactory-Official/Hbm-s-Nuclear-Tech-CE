@@ -51,6 +51,7 @@ import net.minecraft.util.EnumHand;
 import net.minecraft.util.ITickable;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
+import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.TextComponentString;
 import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.util.text.TextFormatting;
@@ -127,7 +128,7 @@ public class FluidPump extends BlockContainerBakeable implements INBTBlockTransf
                 pump.tank[0].setTankType(type);
                 pump.markDirty();
 
-                TextComponentString message = new TextComponentString("Changed type to ");
+                ITextComponent message = new TextComponentTranslation("chat.changedTypeTo");
                 message.getStyle().setColor(TextFormatting.YELLOW);
                 message.appendSibling(new TextComponentTranslation(type.getConditionalName()));
                 message.appendSibling(new TextComponentString("!"));

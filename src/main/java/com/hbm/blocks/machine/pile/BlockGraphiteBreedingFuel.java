@@ -13,6 +13,7 @@ import net.minecraft.util.EnumHand;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.Style;
 import net.minecraft.util.text.TextComponentString;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
 
@@ -42,9 +43,9 @@ public class BlockGraphiteBreedingFuel extends BlockGraphiteDrilledTE implements
 
             if(tool == ToolType.HAND_DRILL) {
                 TileEntityPileBreedingFuel pile = (TileEntityPileBreedingFuel) world.getTileEntity(pos);
-                player.sendMessage(new TextComponentString("CP1 FUEL ASSEMBLY " + x + " " + y + " " + z).setStyle(new Style().setColor(TextFormatting.GOLD)));
-                player.sendMessage(new TextComponentString("DEPLETION: " + pile.progress + "/" + pile.maxProgress).setStyle(new Style().setColor(TextFormatting.YELLOW)));
-                player.sendMessage(new TextComponentString("FLUX: " + pile.lastNeutrons).setStyle(new Style().setColor(TextFormatting.YELLOW)));
+                player.sendMessage(new TextComponentTranslation("block.graphite.assembly", x, y, z).setStyle(new Style().setColor(TextFormatting.GOLD)));
+                player.sendMessage(new TextComponentTranslation("block.graphite.depletion", pile.progress, pile.maxProgress).setStyle(new Style().setColor(TextFormatting.YELLOW)));
+                player.sendMessage(new TextComponentTranslation("block.graphite.flux", pile.lastNeutrons).setStyle(new Style().setColor(TextFormatting.YELLOW)));
             }
         }
 

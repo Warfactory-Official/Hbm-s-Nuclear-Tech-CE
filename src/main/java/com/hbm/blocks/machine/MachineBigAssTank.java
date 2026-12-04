@@ -99,7 +99,7 @@ public class MachineBigAssTank extends BlockDummyable implements IPersistentInfo
 
 					tank.tankNew.setTankType(type);
 					tank.markDirty();
-					player.sendMessage(new TextComponentString("Changed type to ")
+					player.sendMessage(new TextComponentTranslation("chat.changedTypeTo")
 							.setStyle(new Style().setColor(TextFormatting.YELLOW))
 							.appendSibling(new TextComponentTranslation(type.getConditionalName()))
 							.appendSibling(new TextComponentString("!")));

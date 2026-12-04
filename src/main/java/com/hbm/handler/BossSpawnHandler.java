@@ -25,6 +25,7 @@ import net.minecraft.stats.StatList;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.Style;
 import net.minecraft.util.text.TextComponentString;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
 import net.minecraftforge.event.ForgeEventFactory;
@@ -53,7 +54,7 @@ public class BossSpawnHandler {
 					boolean acidizerStat = (statCraft != null && playerMP.getStatFile().readStat(statCraft) > 0) || (statPlace != null && playerMP.getStatFile().readStat(statPlace) > 0);
 
 					if(acidizerStat && ContaminationUtil.getRads(player) >= MobConfig.maskmanMinRad && (world.getHeight((int)player.posX, (int)player.posZ) > player.posY + 3 || !MobConfig.maskmanUnderground)) {	//if the player has more than 50 RAD and is underground
-						player.sendMessage(new TextComponentString("The mask man is about to claim another victim.").setStyle(new Style().setColor(TextFormatting.RED)));
+						player.sendMessage(new TextComponentTranslation("event.maskman.warning").setStyle(new Style().setColor(TextFormatting.RED)));
 						
 						double spawnX = player.posX + world.rand.nextGaussian() * 20;
 						double spawnZ = player.posZ + world.rand.nextGaussian() * 20;
@@ -72,7 +73,7 @@ public class BossSpawnHandler {
 				if(world.rand.nextInt(MobConfig.raidChance) == 0 && !world.playerEntities.isEmpty() && world.provider.isSurfaceWorld()) {
 
 					EntityPlayer player = world.playerEntities.get(world.rand.nextInt(world.playerEntities.size()));
-					player.sendMessage(new TextComponentString("FBI, OPEN UP!").setStyle(new Style().setColor(TextFormatting.RED)));
+					player.sendMessage(new TextComponentTranslation("event.fbi.openUp").setStyle(new Style().setColor(TextFormatting.RED)));
 					
 					Vec3NT vec = Vec3NT.createVectorHelper(MobConfig.raidAttackDistance, 0, 0);
 					vec.rotateYawSelf((float)(Math.PI * 2) * world.rand.nextFloat());
@@ -107,7 +108,7 @@ public class BossSpawnHandler {
 					EntityPlayer player = world.playerEntities.get(world.rand.nextInt(world.playerEntities.size()));
 					
 					if(player.getEntityData().getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG).getLong("fbiMark") < world.getTotalWorldTime()) {
-						player.sendMessage(new TextComponentString("FBI, OPEN UP!").setStyle(new Style().setColor(TextFormatting.RED)));
+						player.sendMessage(new TextComponentTranslation("event.fbi.openUp").setStyle(new Style().setColor(TextFormatting.RED)));
 						
 						Vec3NT vec = Vec3NT.createVectorHelper(MobConfig.raidAttackDistance, 0, 0);
 						vec.rotateYawSelf((float)(Math.PI * 2) * world.rand.nextFloat());
@@ -135,7 +136,7 @@ public class BossSpawnHandler {
 
 					if(player.getEntityData().getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG).getBoolean("radMark")) {
 
-						player.sendMessage(new TextComponentString("You hear a faint clicking...").setStyle(new Style().setColor(TextFormatting.YELLOW)));
+						player.sendMessage(new TextComponentTranslation("event.fbi.clicking").setStyle(new Style().setColor(TextFormatting.YELLOW)));
 						player.getEntityData().getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG).setBoolean("radMark", false);
 
 						Vec3NT vec = Vec3NT.createVectorHelper(MobConfig.raidAttackDistance, 0, 0);

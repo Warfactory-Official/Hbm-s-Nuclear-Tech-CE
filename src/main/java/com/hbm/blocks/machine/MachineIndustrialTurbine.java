@@ -67,7 +67,7 @@ public class MachineIndustrialTurbine extends BlockDummyable implements ITooltip
                             1.5F, 1.0F);
                             entity.onLeverPull();
                         } else {
-                            player.sendMessage(new TextComponentString(TextFormatting.RED + "Cannot change compressor setting while operational!"));
+                            player.sendMessage(new net.minecraft.util.text.TextComponentTranslation("machine.operational").setStyle(new net.minecraft.util.text.Style().setColor(TextFormatting.RED)));
                         }
                     }
                     return true;
@@ -129,10 +129,9 @@ public class MachineIndustrialTurbine extends BlockDummyable implements ITooltip
         int color = ((int) (0xFF - 0xFF * chungus.spin)) << 16 | ((int)(0xFF * chungus.spin) << 8);
         int time = (int) ((world.getTotalWorldTime() / 4) % 4);
 
-        text.add(TextFormatting.GREEN + "-> " + TextFormatting.RESET + inputType.getLocalizedName() + ": " + String.format(Locale.US, "%,d", tankInput.getFill()) + "/" + String.format(Locale.US, "%,d", tankInput.getMaxFill()) + "mB");
-        text.add(TextFormatting.RED + "<- " + TextFormatting.RESET + outputType.getLocalizedName() + ": " + String.format(Locale.US, "%,d", tankOutput.getFill()) + "/" + String.format(Locale.US, "%,d", tankOutput.getMaxFill()) + "mB");
-        text.add("&[" + color + "&]" + TextFormatting.RED + "<- " + TextFormatting.WHITE + BobMathUtil.getShortNumber(chungus.powerBuffer) + "HE (" +
-                TextFormatting.RESET + blocks[chungus.powerBuffer <= 0 ? 0 : time] + (int) Math.round(chungus.spin * 100) + "%" + TextFormatting.WHITE + ")");
+        text.add(I18nUtil.resolveKey("overlay.fluid.input", TextFormatting.GREEN + "-> " + TextFormatting.RESET + inputType.getLocalizedName(), String.format(Locale.US, "%,d", tankInput.getFill()), String.format(Locale.US, "%,d", tankInput.getMaxFill())));
+        text.add(I18nUtil.resolveKey("overlay.fluid.output", TextFormatting.RED + "<- " + TextFormatting.RESET + outputType.getLocalizedName(), String.format(Locale.US, "%,d", tankOutput.getFill()), String.format(Locale.US, "%,d", tankOutput.getMaxFill())));
+        text.add(I18nUtil.resolveKey("overlay.turbine.power", color, TextFormatting.RED, TextFormatting.WHITE, BobMathUtil.getShortNumber(chungus.powerBuffer), TextFormatting.RESET, blocks[chungus.powerBuffer <= 0 ? 0 : time], (int) Math.round(chungus.spin * 100)));
 
 
         ILookOverlay.printGeneric(event, I18nUtil.resolveKey(getTranslationKey() + ".name"), 0xffff00, 0x404000, text);

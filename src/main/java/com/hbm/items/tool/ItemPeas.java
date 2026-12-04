@@ -1,6 +1,7 @@
 package com.hbm.items.tool;
 
 import com.hbm.entity.mob.EntityQuackos;
+import com.hbm.util.I18nUtil;
 import com.hbm.items.ModItems;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.entity.player.EntityPlayer;
@@ -39,6 +40,6 @@ public class ItemPeas extends Item {
 	
 	@Override
 	public void addInformation(ItemStack stack, World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
-		tooltip.add("He accepts your offering.");
+		tooltip.add(I18nUtil.resolveKey("tooltip.he_accepts_your_offering"));
 	}
 }

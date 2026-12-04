@@ -96,9 +96,9 @@ public class ItemSettingsTool extends ItemBakedBase {
 
     @Override
     public void addInformation(ItemStack stack, @Nullable World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
-        tooltip.add("Can copy the settings (filters, fluid ID, etc) of machines");
-        tooltip.add("Shift right-click to copy, right click to paste");
-        tooltip.add("Ctrl click on pipes to paste settings to multiple pipes");
+        tooltip.add(I18nUtil.resolveKey("tooltip.can_copy_the_settings_filters_fluid_id_etc_of_machines"));
+        tooltip.add(I18nUtil.resolveKey("tooltip.shift_right_click_to_copy_right_click_to_paste"));
+        tooltip.add(I18nUtil.resolveKey("tooltip.ctrl_click_on_pipes_to_paste_settings_to_multiple_pipes"));
         if (stack.hasTagCompound()) {
             NBTTagCompound nbt = stack.getTagCompound();
             if (nbt != null) {

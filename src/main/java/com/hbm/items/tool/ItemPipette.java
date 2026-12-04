@@ -148,8 +148,8 @@ public class ItemPipette extends ItemBakedBase implements IFillableItem {
         }
 
         FluidType type = getType(stack);
-        tooltip.add("Fluid: " + type.getLocalizedName());
-        tooltip.add("Amount: " + getFill(stack) + "/" + getCapacity(stack) + "mB (" + getMaxFill() + "mB)");
+        tooltip.add(I18nUtil.resolveKey("desc.fluid", type.getLocalizedName()));
+        tooltip.add(I18nUtil.resolveKey("desc.amount", getFill(stack) + "/" + getCapacity(stack) + "mB (" + getMaxFill() + "mB)"));
     }
 
     @Override

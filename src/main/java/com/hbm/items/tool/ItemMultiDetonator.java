@@ -14,6 +14,8 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.*;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.TextComponentString;
+import net.minecraft.util.text.TextComponentTranslation;
+import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.logging.log4j.Level;
@@ -80,7 +82,7 @@ public class ItemMultiDetonator extends Item {
 		if(stack.getTagCompound() == null || getLocations(stack) == null)
 		{
 			if(!world.isRemote)
-				player.sendMessage(new TextComponentString("§c"+I18nUtil.resolveKey("chat.posnoseterror")+"§r"));
+				player.sendMessage(new TextComponentTranslation("chat.posnoseterror").setStyle(new net.minecraft.util.text.Style().setColor(TextFormatting.RED)));
 			
 		} else {
 			
@@ -108,7 +110,7 @@ public class ItemMultiDetonator extends Item {
 				}
 				
 				if (!world.isRemote) {
-					player.sendMessage(new TextComponentString("§2"+I18nUtil.resolveKey("chat.detonatedmulti", succ, locs[0].length)));
+					player.sendMessage(new TextComponentTranslation("chat.detonatedmulti", succ, locs[0].length).setStyle(new net.minecraft.util.text.Style().setColor(TextFormatting.DARK_GREEN)));
 				}
 			} else {
 
@@ -120,7 +122,7 @@ public class ItemMultiDetonator extends Item {
 				
 				if(!world.isRemote)
 				{
-					player.sendMessage(new TextComponentString("§e"+I18nUtil.resolveKey("chat.removdedallpos")));
+					player.sendMessage(new TextComponentTranslation("chat.removdedallpos").setStyle(new net.minecraft.util.text.Style().setColor(TextFormatting.YELLOW)));
 				}
 			}
 		}

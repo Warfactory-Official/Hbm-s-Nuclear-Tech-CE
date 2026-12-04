@@ -27,7 +27,7 @@ import net.minecraft.util.EnumHand;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
-import net.minecraft.util.text.TextComponentString;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.world.World;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
 import net.minecraftforge.fml.relauncher.Side;
@@ -113,7 +113,7 @@ public abstract class EntityRailCarBase extends Entity implements ILookOverlay {
                     if(neighbor.ltu != null) neighbor.ltu.dissolveTrain();
                     player.swingArm(hand);
 
-                    player.sendMessage(new TextComponentString("Coupled " + this.hashCode() + " (" + closestOwnCoupling.name() + ") to " + neighbor.hashCode() + " (" + closestNeighborCoupling.name() + ")"));
+                    player.sendMessage(new TextComponentTranslation("message.railcar.coupled", this.hashCode(), closestOwnCoupling.name(), neighbor.hashCode(), closestNeighborCoupling.name()));
 
                     return true;
                 }

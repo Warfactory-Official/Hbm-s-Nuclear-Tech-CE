@@ -1,6 +1,7 @@
 package com.hbm.items.tool;
 
 import com.hbm.blocks.BlockDummyable;
+import com.hbm.util.I18nUtil;
 import com.hbm.items.ModItems;
 import com.hbm.main.MainRegistry;
 import com.hbm.tileentity.network.TileEntityPipelineBase;
@@ -21,6 +22,7 @@ import net.minecraft.util.SoundCategory;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.util.text.TextComponentString;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -70,7 +72,7 @@ public class ItemWrench extends ItemSword {
                 tag.setInteger("z", pos.getZ());
 
                 if (!world.isRemote) {
-                    player.sendMessage(new TextComponentString("Pipe start"));
+                    player.sendMessage(new TextComponentTranslation("chat.pipe.start"));
                 }
             } else if (!world.isRemote) {
                 BlockPos firstPos = new BlockPos(tag.getInteger("x"), tag.getInteger("y"), tag.getInteger("z"));
@@ -82,23 +84,23 @@ public class ItemWrench extends ItemSword {
                         case 0:
                             first.addConnection(pos.getX(), pos.getY(), pos.getZ());
                             second.addConnection(firstPos.getX(), firstPos.getY(), firstPos.getZ());
-                            player.sendMessage(new TextComponentString("Pipe end"));
+                            player.sendMessage(new TextComponentTranslation("chat.pipe.end"));
                             break;
                         case 1:
-                            player.sendMessage(new TextComponentString("Pipe error - Pipes are not the same type"));
+                            player.sendMessage(new TextComponentTranslation("chat.pipe.error.sameType"));
                             break;
                         case 2:
-                            player.sendMessage(new TextComponentString("Pipe error - Cannot connect to the same pipe anchor"));
+                            player.sendMessage(new TextComponentTranslation("chat.pipe.error.sameAnchor"));
                             break;
                         case 3:
-                            player.sendMessage(new TextComponentString("Pipe error - Pipe anchor is too far away"));
+                            player.sendMessage(new TextComponentTranslation("chat.pipe.error.tooFar"));
                             break;
                         case 4:
-                            player.sendMessage(new TextComponentString("Pipe error - Pipe anchor fluid types do not match"));
+                            player.sendMessage(new TextComponentTranslation("chat.pipe.error.fluidType"));
                             break;
                     }
                 } else {
-                    player.sendMessage(new TextComponentString("Pipe error"));
+                    player.sendMessage(new TextComponentTranslation("chat.pipe.error"));
                 }
 
                 tag.removeTag("x");
@@ -135,11 +137,11 @@ public class ItemWrench extends ItemSword {
         NBTTagCompound tag = stack.getTagCompound();
 
         if (tag != null && tag.hasKey("x")) {
-            tooltip.add("Pipe start x: " + tag.getInteger("x"));
-            tooltip.add("Pipe start y: " + tag.getInteger("y"));
-            tooltip.add("Pipe start z: " + tag.getInteger("z"));
+            tooltip.add(I18nUtil.resolveKey("desc.pipe.start.x", tag.getInteger("x")));
+            tooltip.add(I18nUtil.resolveKey("desc.pipe.start.y", tag.getInteger("y")));
+            tooltip.add(I18nUtil.resolveKey("desc.pipe.start.z", tag.getInteger("z")));
         } else {
-            tooltip.add("Right-click anchor to connect");
+            tooltip.add(I18nUtil.resolveKey("tooltip.right_click_anchor_to_connect"));
         }
     }
 

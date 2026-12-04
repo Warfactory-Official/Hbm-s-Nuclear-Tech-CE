@@ -42,6 +42,7 @@ import net.minecraft.util.*;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.TextComponentString;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.util.text.event.ClickEvent;
 import net.minecraft.world.World;
@@ -177,12 +178,12 @@ public class BlockWandStructure extends BlockContainer implements IBlockMulti, I
 
         List<String> text = new ArrayList<>();
 
-        text.add(TextFormatting.GRAY + "Name: " + TextFormatting.RESET + structure.name);
-        text.add(TextFormatting.GRAY + "Size: " + TextFormatting.RESET + structure.sizeX + " / " + structure.sizeY + " / " + structure.sizeZ);
+        text.add(I18nUtil.resolveKey("block.wand_structure.overlay.name", TextFormatting.GRAY, TextFormatting.RESET, structure.name));
+        text.add(I18nUtil.resolveKey("block.wand_structure.overlay.size", TextFormatting.GRAY, TextFormatting.RESET, structure.sizeX, structure.sizeY, structure.sizeZ));
 
-        text.add(TextFormatting.GRAY + "Blacklist:");
+        text.add(TextFormatting.GRAY + I18nUtil.resolveKey("block.wand_structure.overlay.blacklist") + TextFormatting.RESET);
         for (Pair<Block, Integer> bm : structure.blacklist) {
-            text.add(TextFormatting.RED + "- " + bm.getKey().getTranslationKey() + " : " + bm.getValue());
+            text.add(TextFormatting.RED + "- " + I18nUtil.resolveKey(bm.getKey().getTranslationKey() + ".name") + " : " + bm.getValue());
         }
 
         ILookOverlay.printGeneric(event, I18nUtil.resolveKey(getTranslationKey() + ".save.name"), 0xffff00, 0x404000, text);
@@ -232,12 +233,12 @@ public class BlockWandStructure extends BlockContainer implements IBlockMulti, I
         public void saveStructure(EntityPlayer player) {
 
             if (name.isEmpty()) {
-                player.sendMessage(new TextComponentString(TextFormatting.RED + "Could not save: invalid name"));
+                player.sendMessage(new TextComponentTranslation("block.wand_structure.error.invalid_name").setStyle(new net.minecraft.util.text.Style().setColor(TextFormatting.RED)));
                 return;
             }
 
             if (sizeX <= 0 || sizeY <= 0 || sizeZ <= 0) {
-                player.sendMessage(new TextComponentString(TextFormatting.RED + "Could not save: invalid dimensions"));
+                player.sendMessage(new TextComponentTranslation("block.wand_structure.error.invalid_dimensions").setStyle(new net.minecraft.util.text.Style().setColor(TextFormatting.RED)));
                 return;
             }
 
@@ -251,7 +252,7 @@ public class BlockWandStructure extends BlockContainer implements IBlockMulti, I
             blacklist.remove(air);
 
             if (file == null) {
-                player.sendMessage(new TextComponentString(TextFormatting.RED + "Failed to save structure"));
+                player.sendMessage(new TextComponentTranslation("block.wand_structure.error.save_failed").setStyle(new net.minecraft.util.text.Style().setColor(TextFormatting.RED)));
                 return;
             }
 
@@ -259,13 +260,13 @@ public class BlockWandStructure extends BlockContainer implements IBlockMulti, I
             fileText.getStyle().setClickEvent(new ClickEvent(ClickEvent.Action.OPEN_FILE, file.getParentFile().getAbsolutePath()));
             fileText.getStyle().setUnderlined(true);
 
-            player.sendMessage(new TextComponentString("Saved structure as ").appendSibling(fileText));
+            player.sendMessage(new TextComponentTranslation("block.structure.save.as").appendSibling(fileText));
         }
 
         public void loadStructure(EntityPlayer player) {
 
             if (name.isEmpty()) {
-                player.sendMessage(new TextComponentString(TextFormatting.RED + "Could not load: no filename specified"));
+                player.sendMessage(new TextComponentTranslation("block.wand_structure.error.no_filename").setStyle(new net.minecraft.util.text.Style().setColor(TextFormatting.RED)));
                 return;
             }
 
@@ -286,10 +287,10 @@ public class BlockWandStructure extends BlockContainer implements IBlockMulti, I
 
                 world.setBlockState(pos, ModBlocks.wand_structure.getDefaultState().withProperty(META, META_SAVE), 3);
 
-                player.sendMessage(new TextComponentString("Structure loaded"));
+                player.sendMessage(new TextComponentTranslation("block.structure.load.success"));
 
             } catch (FileNotFoundException ex) {
-                player.sendMessage(new TextComponentString(TextFormatting.RED + "Could not load: file not found"));
+                player.sendMessage(new TextComponentTranslation("block.wand_structure.error.file_not_found").setStyle(new net.minecraft.util.text.Style().setColor(TextFormatting.RED)));
             } finally {
                 StructureConfig.debugStructures = previousDebug;
             }
@@ -426,7 +427,7 @@ public class BlockWandStructure extends BlockContainer implements IBlockMulti, I
             textSizeZ = new GuiTextField(3, fontRenderer, width / 2 - 50, 100, 50, 20);
             textSizeZ.setText("" + tile.sizeZ);
 
-            performAction = new GuiButton(0, width / 2 - 150, 150, 300, 20, "SAVE");
+            performAction = new GuiButton(0, width / 2 - 150, 150, 300, 20, I18nUtil.resolveKey("block.wand_structure.save"));
         }
 
         @Override
@@ -543,7 +544,7 @@ public class BlockWandStructure extends BlockContainer implements IBlockMulti, I
 
             fileList = listFiles();
 
-            performAction = new GuiButton(0, width / 2 - 150, height - 70, 300, 20, "LOAD");
+            performAction = new GuiButton(0, width / 2 - 150, height - 70, 300, 20, I18nUtil.resolveKey("block.wand_structure.load"));
         }
 
         private GuiFileList listFiles() {

@@ -1,6 +1,7 @@
 package com.hbm.items.tool;
 
 import com.hbm.items.ModItems;
+import com.hbm.util.I18nUtil;
 import com.hbm.lib.HBMSoundHandler;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
@@ -62,12 +63,12 @@ public class ItemMultitoolTool extends ItemTool {
 	@Override
 	public void addInformation(ItemStack stack, World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
 		if(this == ModItems.multitool_dig) {
-			tooltip.add("Breaks blocks extremely fast");
-			tooltip.add("Extra drops for ores");
+			tooltip.add(I18nUtil.resolveKey("tooltip.breaks_blocks_extremely_fast"));
+			tooltip.add(I18nUtil.resolveKey("tooltip.extra_drops_for_ores"));
 		}
 		if(this == ModItems.multitool_silk) {
-			tooltip.add("Breaks blocks extremely fast");
-			tooltip.add("Ores will drop themselves via silk touch");
+			tooltip.add(I18nUtil.resolveKey("tooltip.breaks_blocks_extremely_fast"));
+			tooltip.add(I18nUtil.resolveKey("tooltip.ores_will_drop_themselves_via_silk_touch"));
 		}
 	}
 	

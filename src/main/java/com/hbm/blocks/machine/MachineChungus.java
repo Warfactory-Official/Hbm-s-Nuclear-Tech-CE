@@ -11,6 +11,7 @@ import com.hbm.lib.Library;
 import com.hbm.tileentity.TileEntityProxyCombo;
 import com.hbm.tileentity.machine.TileEntityChungus;
 import com.hbm.util.BobMathUtil;
+import com.hbm.util.I18nUtil;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.player.EntityPlayer;
@@ -71,7 +72,7 @@ public class MachineChungus extends BlockDummyable implements ILookOverlay {
 							world.playSound(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, HBMSoundHandler.chungus_lever, SoundCategory.BLOCKS, 1.5F, 1.0F);
 							entity.onLeverPull();
 						} else {
-							player.sendMessage(new TextComponentString(TextFormatting.RED + "Cannot change compressor setting while operational!"));
+							player.sendMessage(new net.minecraft.util.text.TextComponentTranslation("machine.operational").setStyle(new net.minecraft.util.text.Style().setColor(TextFormatting.RED)));
 						}
 					}
 					
@@ -130,11 +131,11 @@ public class MachineChungus extends BlockDummyable implements ILookOverlay {
         List<String> text = new ArrayList<>();
 		FluidType inputType = chungus.tanks[0].getTankType();
 		if (inputType != Fluids.NONE)
-			text.add("§a-> §r" + inputType.getLocalizedName() + ": " + chungus.tanks[0].getFill() + "/" + chungus.tanks[0].getMaxFill() + "mB");
+			text.add(I18nUtil.resolveKey("overlay.fluid.input", inputType.getLocalizedName(), chungus.tanks[0].getFill(), chungus.tanks[0].getMaxFill()));
 		FluidType outputType = chungus.tanks[1].getTankType();
 		if (outputType != Fluids.NONE)
-			text.add("§c<- §r" + outputType.getLocalizedName() + ": " + chungus.tanks[1].getFill() + "/" + chungus.tanks[1].getMaxFill() + "mB");
-		text.add(TextFormatting.RED + "<- " + TextFormatting.RESET + BobMathUtil.getShortNumber(chungus.powerBuffer) + "HE");
+			text.add(I18nUtil.resolveKey("overlay.fluid.output", outputType.getLocalizedName(), chungus.tanks[1].getFill(), chungus.tanks[1].getMaxFill()));
+		text.add(I18nUtil.resolveKey("overlay.power", TextFormatting.RED, TextFormatting.RESET, BobMathUtil.getShortNumber(chungus.powerBuffer)));
 		ILookOverlay.printGeneric(event, getLocalizedName(), 0xffff00, 0x404000, text);
 	}
 }

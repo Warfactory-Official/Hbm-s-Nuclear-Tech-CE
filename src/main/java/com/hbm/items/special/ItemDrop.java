@@ -167,48 +167,48 @@ public class ItemDrop extends Item {
 	@Override
 	public void addInformation(ItemStack stack, World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
 		if(this == ModItems.pellet_antimatter) {
-			tooltip.add("Very heavy antimatter cluster.");
-			tooltip.add("Gets rid of black holes.");
+			tooltip.add(I18nUtil.resolveKey("tooltip.very_heavy_antimatter_cluster"));
+			tooltip.add(I18nUtil.resolveKey("tooltip.gets_rid_of_black_holes"));
 		}
 		if(this == ModItems.singularity) {
-			tooltip.add("You may be asking:");
-			tooltip.add("\"But HBM, a manifold with an undefined");
-			tooltip.add("state of spacetime? How is this possible?\"");
-			tooltip.add("Long answer short:");
-			tooltip.add("\"I have no idea!\"");
+			tooltip.add(I18nUtil.resolveKey("tooltip.you_may_be_asking"));
+			tooltip.add(I18nUtil.resolveKey("tooltip.but_hbm_a_manifold_with_an_undefined"));
+			tooltip.add(I18nUtil.resolveKey("tooltip.state_of_spacetime_how_is_this_possible"));
+			tooltip.add(I18nUtil.resolveKey("tooltip.long_answer_short"));
+			tooltip.add(I18nUtil.resolveKey("tooltip.i_have_no_idea"));
 		}
 		if(this == ModItems.singularity_counter_resonant) {
-			tooltip.add("Nullifies resonance of objects in");
-			tooltip.add("non-euclidean space, creates variable");
-			tooltip.add("gravity well. Spontaneously spawns");
-			tooltip.add("tesseracts. If a tesseract happens to");
-			tooltip.add("appear near you, do not look directly");
-			tooltip.add("at it.");
+			tooltip.add(I18nUtil.resolveKey("tooltip.nullifies_resonance_of_objects_in"));
+			tooltip.add(I18nUtil.resolveKey("tooltip.non_euclidean_space_creates_variable"));
+			tooltip.add(I18nUtil.resolveKey("tooltip.gravity_well_spontaneously_spawns"));
+			tooltip.add(I18nUtil.resolveKey("tooltip.tesseracts_if_a_tesseract_happens_to"));
+			tooltip.add(I18nUtil.resolveKey("tooltip.appear_near_you_do_not_look_directly"));
+			tooltip.add(I18nUtil.resolveKey("tooltip.at_it"));
 		}
 		if(this == ModItems.singularity_super_heated) {
-			tooltip.add("Continuously heats up matter by");
-			tooltip.add("resonating every planck second.");
-			tooltip.add("Tends to catch fire or to create");
-			tooltip.add("small plamsa arcs. Not edible.");
+			tooltip.add(I18nUtil.resolveKey("tooltip.continuously_heats_up_matter_by"));
+			tooltip.add(I18nUtil.resolveKey("tooltip.resonating_every_planck_second"));
+			tooltip.add(I18nUtil.resolveKey("tooltip.tends_to_catch_fire_or_to_create"));
+			tooltip.add(I18nUtil.resolveKey("tooltip.small_plamsa_arcs_not_edible"));
 		}
 		if(this == ModItems.black_hole) {
-			tooltip.add("Contains a regular singularity");
-			tooltip.add("in the center. Large enough to");
-			tooltip.add("stay stable. It's not the end");
-			tooltip.add("of the world as we know it,");
-			tooltip.add("and I don't feel fine.");
+			tooltip.add(I18nUtil.resolveKey("tooltip.contains_a_regular_singularity"));
+			tooltip.add(I18nUtil.resolveKey("tooltip.in_the_center_large_enough_to"));
+			tooltip.add(I18nUtil.resolveKey("tooltip.stay_stable_it_s_not_the_end"));
+			tooltip.add(I18nUtil.resolveKey("tooltip.of_the_world_as_we_know_it"));
+			tooltip.add(I18nUtil.resolveKey("tooltip.and_i_don_t_feel_fine"));
 		}
 		if(this == ModItems.detonator_deadman) {
-			tooltip.add("Shift right-click to set position,");
-			tooltip.add("drop to detonate!");
+			tooltip.add(I18nUtil.resolveKey("tooltip.shift_right_click_to_set_position"));
+			tooltip.add(I18nUtil.resolveKey("tooltip.drop_to_detonate"));
 			if(stack.getTagCompound() == null) {
-				tooltip.add("No position set!");
+				tooltip.add(I18nUtil.resolveKey("tooltip.no_position_set"));
 			} else {
-				tooltip.add("Set pos to " + stack.getTagCompound().getInteger("x") + ", " + stack.getTagCompound().getInteger("y") + ", " + stack.getTagCompound().getInteger("z"));
+				tooltip.add(I18nUtil.resolveKey("tooltip.detonator.position", stack.getTagCompound().getInteger("x"), stack.getTagCompound().getInteger("y"), stack.getTagCompound().getInteger("z")));
 			}
 		}
 		if(this == ModItems.detonator_de) {
-			tooltip.add("Explodes when dropped!");
+			tooltip.add(I18nUtil.resolveKey("tooltip.explodes_when_dropped"));
 		}
 		tooltip.add(TextFormatting.RED + "[" + I18nUtil.resolveKey("trait.drop") + "]");
 	}

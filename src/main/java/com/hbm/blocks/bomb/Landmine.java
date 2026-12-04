@@ -2,6 +2,7 @@ package com.hbm.blocks.bomb;
 
 import com.hbm.blocks.ModBlocks;
 import com.hbm.config.BombConfig;
+import com.hbm.util.I18nUtil;
 import com.hbm.config.ServerConfig;
 import com.hbm.entity.effect.EntityNukeTorex;
 import com.hbm.entity.logic.EntityNukeExplosionMK5;
@@ -184,9 +185,9 @@ public class Landmine extends BlockContainer implements IBomb {
     public void addInformation(ItemStack stack, World player, List<String> tooltip, ITooltipFlag advanced) {
         if (this == ModBlocks.mine_fat) {
             tooltip.add("§2[Nuclear Mine]§r");
-            tooltip.add(" §eRadius: " + BombConfig.fatmanRadius + "m§r");
+            tooltip.add(" §e" + I18nUtil.resolveKey("desc.radius", BombConfig.fatmanRadius) + "§r");
             tooltip.add("§2[Fallout]§r");
-            tooltip.add(" §aRadius: " + (int) BombConfig.fatmanRadius * (1 + BombConfig.falloutRange / 100) + "m§r");
+            tooltip.add(" §a" + I18nUtil.resolveKey("desc.radius", (int) BombConfig.fatmanRadius * (1 + BombConfig.falloutRange / 100)) + "§r");
         }
     }
 

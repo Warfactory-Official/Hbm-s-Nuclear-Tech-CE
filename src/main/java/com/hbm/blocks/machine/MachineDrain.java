@@ -65,7 +65,7 @@ public class MachineDrain extends BlockDummyable implements ILookOverlay {
                 FluidType type = ((IItemFluidIdentifier) player.getHeldItem(hand).getItem()).getType(world, posC[0], posC[1], posC[2], player.getHeldItem(hand));
                 drain.tank.setTankType(type);
                 drain.markDirty();
-                player.sendMessage(new TextComponentString("Changed type to ")
+                player.sendMessage(new TextComponentTranslation("chat.changedTypeTo")
                         .setStyle(new Style().setColor(TextFormatting.YELLOW))
                         .appendSibling(new TextComponentTranslation(type.getConditionalName()))
                         .appendSibling(new TextComponentString("!")));
