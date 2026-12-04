@@ -1,6 +1,7 @@
 package com.hbm.items.gear;
 
 import com.hbm.capability.HbmCapability;
+import com.hbm.util.I18nUtil;
 import com.hbm.capability.HbmCapability.IHBMData;
 import com.hbm.handler.threading.PacketThreading;
 import com.hbm.inventory.fluid.FluidType;
@@ -37,8 +38,8 @@ public class JetpackBooster extends JetpackFueledBase {
 
     @Override
     public void addInformation(ItemStack stack, World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
-        tooltip.add("High-powered vectorized jetpack.");
-        tooltip.add("Highly increased fuel consumption.");
+        tooltip.add(I18nUtil.resolveKey("tooltip.high_powered_vectorized_jetpack"));
+        tooltip.add(I18nUtil.resolveKey("tooltip.highly_increased_fuel_consumption"));
         super.addInformation(stack, worldIn, tooltip, flagIn);
     }
 

@@ -1,6 +1,7 @@
 package com.hbm.blocks.network;
 
 import com.hbm.blocks.BlockDummyable;
+import com.hbm.util.I18nUtil;
 import com.hbm.blocks.ITooltipProvider;
 import com.hbm.tileentity.network.energy.TileEntityPylonBase;
 import com.hbm.tileentity.network.energy.TileEntityPylonMedium;
@@ -33,8 +34,8 @@ public class PylonMedium extends BlockDummyable implements ITooltipProvider {
 
 	@Override
 	public void addInformation(ItemStack stack, World player, List<String> tooltip, ITooltipFlag advanced) {
-		tooltip.add("§6" + "Connection Type: " + "§e" + "Triple");
-		tooltip.add("§6" + "Connection Range: " + "§e" + "45m");
+		tooltip.add("§6" + I18nUtil.resolveKey("desc.connection.type", "Triple") + "§r");
+		tooltip.add("§6" + I18nUtil.resolveKey("desc.connection.range", "45m") + "§r");
 	}
 
 	@Override

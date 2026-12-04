@@ -3,6 +3,7 @@ package com.hbm.items.food;
 import com.hbm.items.ModItems;
 import com.hbm.items.gear.ArmorFSB;
 import com.hbm.lib.Library;
+import com.hbm.util.I18nUtil;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemFood;
@@ -10,7 +11,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.EnumActionResult;
 import net.minecraft.util.EnumHand;
-import net.minecraft.util.text.TextComponentString;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
 
@@ -42,15 +43,15 @@ public class ItemPancake extends ItemFood {
     	}
 
     	if(!world.isRemote)
-    		player.sendMessage(new TextComponentString(TextFormatting.YELLOW + "Your teeth are too soft to eat this."));
+		player.sendMessage(new TextComponentTranslation("item.pancake.softTeeth").setStyle(new net.minecraft.util.text.Style().setColor(TextFormatting.YELLOW)));
 		return ActionResult.newResult(EnumActionResult.FAIL, player.getHeldItem(hand));
 	}
 	
 	@Override
 	public void addInformation(ItemStack stack, World worldIn, List<String> list, ITooltipFlag flagIn) {
-		list.add("Can be eaten to recharge lunar cybernetic armor");
-		list.add("Not for people with weak molars");
+		list.add(I18nUtil.resolveKey("item.pancake.desc.0"));
+		list.add(I18nUtil.resolveKey("item.pancake.desc.1"));
 		list.add("");
-		list.add("Half burnt and smells horrible");
+		list.add(I18nUtil.resolveKey("item.pancake.desc.2"));
 	}
 }

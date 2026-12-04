@@ -9,6 +9,7 @@ import net.minecraft.util.EnumHand;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.Style;
 import net.minecraft.util.text.TextComponentString;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
 
@@ -26,16 +27,16 @@ public class BlockWriting extends BlockBase {
 		} else if(!player.isSneaking()) {
 
 			Style red = new Style().setColor(TextFormatting.RED);
-			player.sendMessage(new TextComponentString("You should not have come here.").setStyle(red));
-			player.sendMessage(new TextComponentString("This is not a place of honor. No great deed is commemorated here.").setStyle(red));
-			player.sendMessage(new TextComponentString("Nothing of value is here.").setStyle(red));
-			player.sendMessage(new TextComponentString("What is here is dangerous and repulsive.").setStyle(red));
-			player.sendMessage(new TextComponentString("We considered ourselves a powerful culture. We harnessed the hidden fire, and used it for our own purposes.").setStyle(red));
-			player.sendMessage(new TextComponentString("Then we saw the fire could burn within living things, unnoticed until it destroyed them.").setStyle(red));
-			player.sendMessage(new TextComponentString("And we were afraid.").setStyle(red));
-			player.sendMessage(new TextComponentString("We built great tombs to hold the fire for one hundred thousand years, after which it would no longer kill.").setStyle(red));
-			player.sendMessage(new TextComponentString("If this place is opened, the fire will not be isolated from the world, and we will have failed to protect you.").setStyle(red));
-			player.sendMessage(new TextComponentString("Leave this place and never come back.").setStyle(red));
+			player.sendMessage(new TextComponentTranslation("block.writing.0").setStyle(red));
+			player.sendMessage(new TextComponentTranslation("block.writing.1").setStyle(red));
+			player.sendMessage(new TextComponentTranslation("block.writing.2").setStyle(red));
+			player.sendMessage(new TextComponentTranslation("block.writing.3").setStyle(red));
+			player.sendMessage(new TextComponentTranslation("block.writing.4").setStyle(red));
+			player.sendMessage(new TextComponentTranslation("block.writing.5").setStyle(red));
+			player.sendMessage(new TextComponentTranslation("block.writing.6").setStyle(red));
+			player.sendMessage(new TextComponentTranslation("block.writing.7").setStyle(red));
+			player.sendMessage(new TextComponentTranslation("block.writing.8").setStyle(red));
+			player.sendMessage(new TextComponentTranslation("block.writing.9").setStyle(red));
 			return true;
 
 		} else {

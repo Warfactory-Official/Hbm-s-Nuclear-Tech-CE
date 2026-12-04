@@ -82,7 +82,7 @@ public class MachineFractionTower extends BlockDummyable implements ILookOverlay
 						FluidType type = ((IItemFluidIdentifier) player.getHeldItem(hand).getItem()).getType(world, pos[0], pos[1], pos[2], player.getHeldItem(hand));
 						frac.tanks[0].setTankType(type);
 						frac.markDirty();
-						player.sendMessage(new TextComponentTranslation("chat.fractioning.changedto", I18n.format(type.getConditionalName())));
+						player.sendMessage(new TextComponentTranslation("chat.fractioning.changedto", new TextComponentTranslation(type.getConditionalName())));
 					}
 				}
 				

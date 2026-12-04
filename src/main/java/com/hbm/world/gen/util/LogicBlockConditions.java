@@ -11,8 +11,7 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.text.TextComponentString;
-import net.minecraft.util.text.TextFormatting;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
 
@@ -106,7 +105,7 @@ public class LogicBlockConditions {
 		if (tile.phase == 0 && world.isBlockPowered(pos)) {
 			EntityPlayer player = world.getClosestPlayer(x, y, z, 25, false);
 			if (player != null) {
-				player.sendMessage(new TextComponentString("Find a " + TextFormatting.GOLD + "great" + TextFormatting.RESET + " ancient weapon, of questionable use in the modern age"));
+				player.sendMessage(new TextComponentTranslation("message.puzzle_test.ancient_weapon"));
 			}
 			world.setBlockState(new BlockPos(x, y + 1, z), ModBlocks.pedestal.getDefaultState());
 			return true;

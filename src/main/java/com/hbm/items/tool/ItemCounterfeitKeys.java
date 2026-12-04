@@ -1,6 +1,7 @@
 package com.hbm.items.tool;
 
 import com.hbm.items.ModItems;
+import com.hbm.util.I18nUtil;
 import com.hbm.tileentity.machine.TileEntityLockableBase;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.entity.player.EntityPlayer;
@@ -62,6 +63,6 @@ public class ItemCounterfeitKeys extends Item {
 
 	@Override
 	public void addInformation(ItemStack stack, World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
-		tooltip.add("Use on a locked container to create two counterfeit keys!");
+		tooltip.add(I18nUtil.resolveKey("tooltip.use_on_a_locked_container_to_create_two_counterfeit_keys"));
 	}
 }

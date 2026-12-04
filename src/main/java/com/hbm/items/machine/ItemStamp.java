@@ -2,6 +2,7 @@ package com.hbm.items.machine;
 
 import com.hbm.items.ItemBakedBase;
 import com.hbm.main.MainRegistry;
+import com.hbm.util.I18nUtil;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -41,7 +42,7 @@ public class ItemStamp extends ItemBakedBase {
 
 	@Override
 	public void addInformation(ItemStack stack, World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
-		if(stack.getMaxDamage() > 0 && stack.getItemDamage() == 0) tooltip.add("Durability: "+ stack.getMaxDamage() + " / " + stack.getMaxDamage());
+		if(stack.getMaxDamage() > 0 && stack.getItemDamage() == 0) tooltip.add(I18nUtil.resolveKey("tooltip.durability", stack.getMaxDamage(), stack.getMaxDamage()));
 	}
 
 	/** Params can't take an ItemStack, for some reason it crashes during init */

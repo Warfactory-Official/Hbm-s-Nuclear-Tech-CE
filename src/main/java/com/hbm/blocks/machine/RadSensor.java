@@ -1,6 +1,7 @@
 package com.hbm.blocks.machine;
 
 import com.hbm.blocks.ModBlocks;
+import com.hbm.util.I18nUtil;
 import com.hbm.lib.HBMSoundHandler;
 import com.hbm.tileentity.machine.TileEntityRadSensor;
 import net.minecraft.block.BlockContainer;
@@ -103,6 +104,6 @@ public class RadSensor extends BlockContainer {
 	@Override
 	public void addInformation(ItemStack stack, World player, List<String> tooltip, ITooltipFlag advanced) {
 		super.addInformation(stack, player, tooltip, advanced);
-		tooltip.add("Power with redstone from below to reset dose counter");
+		tooltip.add(I18nUtil.resolveKey("tooltip.power_with_redstone_from_below_to_reset_dose_counter"));
 	}
 }

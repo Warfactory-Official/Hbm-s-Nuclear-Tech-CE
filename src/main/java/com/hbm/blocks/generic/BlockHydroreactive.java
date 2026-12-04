@@ -1,6 +1,7 @@
 package com.hbm.blocks.generic;
 
 import com.hbm.blocks.ModBlocks;
+import com.hbm.util.I18nUtil;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
@@ -57,8 +58,8 @@ public class BlockHydroreactive extends Block {
 
 	@Override
 	public void addInformation(ItemStack stack, World player, List<String> tooltip, ITooltipFlag advanced) {
-		tooltip.add("It's not my fault you didn't pay");
-		tooltip.add("attention in chemistry class.");
+		tooltip.add(I18nUtil.resolveKey("tooltip.it_s_not_my_fault_you_didn_t_pay"));
+		tooltip.add(I18nUtil.resolveKey("tooltip.attention_in_chemistry_class"));
 	}
 
 	@Override

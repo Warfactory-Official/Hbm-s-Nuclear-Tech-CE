@@ -1,6 +1,7 @@
 package com.hbm.items.food;
 
 import com.google.common.collect.ImmutableMap;
+import com.hbm.util.I18nUtil;
 import com.hbm.Tags;
 import com.hbm.capability.HbmLivingCapability.EntityHbmProps;
 import com.hbm.capability.HbmLivingProps;
@@ -146,29 +147,29 @@ public class ItemPill extends ItemFood implements IDynamicModels, IClaimedModelL
 	@Override
 	public void addInformation(@NotNull ItemStack stack, World worldIn, @NotNull List<String> tooltip, @NotNull ITooltipFlag flagIn) {
 		if(this == ModItems.pill_iodine) {
-			tooltip.add("Removes negative effects");
+			tooltip.add(I18nUtil.resolveKey("tooltip.removes_negative_effects"));
 		}
 		if(this == ModItems.plan_c) {
-			tooltip.add("Deadly");
+			tooltip.add(I18nUtil.resolveKey("tooltip.deadly"));
 		}
 		if(this == ModItems.radx) {
-			tooltip.add("Increases radiation resistance by 0.4 for 3 minutes");
+			tooltip.add(I18nUtil.resolveKey("tooltip.increases_radiation_resistance_by_0_4_for_3_minutes"));
 		}
 		if(this == ModItems.siox) {
-			tooltip.add("Reverses mesothelioma with the power of Asbestos!");
+			tooltip.add(I18nUtil.resolveKey("tooltip.reverses_mesothelioma_with_the_power_of_asbestos"));
 		}
 		if(this == ModItems.pill_herbal) {
-			tooltip.add("Effective treatment against lung disease and mild radiation poisoning");
-			tooltip.add("Comes with side effects");
+			tooltip.add(I18nUtil.resolveKey("tooltip.effective_treatment_against_lung_disease_and_mild_radiation_pois"));
+			tooltip.add(I18nUtil.resolveKey("tooltip.comes_with_side_effects"));
 		}
 		if(this == ModItems.xanax) {
-			tooltip.add("Removes 500mDRX");
+			tooltip.add(I18nUtil.resolveKey("tooltip.removes_500mdrx"));
 		}
 		if(this == ModItems.fmn) {
-			tooltip.add("Removes all DRX above 2,000mDRX");
+			tooltip.add(I18nUtil.resolveKey("tooltip.removes_all_drx_above_2_000mdrx"));
 		}
 		if(this == ModItems.five_htp) {
-			tooltip.add("Removes all DRX, Stability for 10 minutes");
+			tooltip.add(I18nUtil.resolveKey("tooltip.removes_all_drx_stability_for_10_minutes"));
 		}
 	}
 	

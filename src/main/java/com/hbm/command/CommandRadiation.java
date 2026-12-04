@@ -121,7 +121,7 @@ public class CommandRadiation extends CommandBase {
         var pos = parseBlockPos(sender, args, 1, false);
         var amount = parseDoubleMinMax(args[4]);
         ChunkRadiationManager.proxy.setRadiation(sender.getEntityWorld(), pos, amount);
-        sender.sendMessage(new TextComponentTranslation("Set radiation at coords (%s, %s, %s) to %s.", pos.getX(), pos.getY(), pos.getZ(), amount));
+        sender.sendMessage(new TextComponentTranslation("command.hbmrad.set_coords", pos.getX(), pos.getY(), pos.getZ(), amount));
     }
 
     private void handlePlayer(MinecraftServer server, ICommandSender sender, String[] args) throws CommandException {

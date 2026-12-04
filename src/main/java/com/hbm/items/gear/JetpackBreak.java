@@ -1,6 +1,7 @@
 package com.hbm.items.gear;
 
 import com.hbm.capability.HbmCapability;
+import com.hbm.util.I18nUtil;
 import com.hbm.capability.HbmCapability.IHBMData;
 import com.hbm.handler.ArmorUtil;
 import com.hbm.handler.threading.PacketThreading;
@@ -34,9 +35,9 @@ public class JetpackBreak extends JetpackFueledBase {
 
 	@Override
 	public void addInformation(ItemStack stack, World worldIn, List<String> tooltip, ITooltipFlag flagIn){
-		tooltip.add("Regular jetpack that will automatically hover mid-air.");
-		tooltip.add("Sneaking will stop hover mode.");
-    	tooltip.add("Hover mode will consume less fuel and increase air-mobility.");
+		tooltip.add(I18nUtil.resolveKey("tooltip.regular_jetpack_that_will_automatically_hover_mid_air"));
+		tooltip.add(I18nUtil.resolveKey("tooltip.sneaking_will_stop_hover_mode"));
+	tooltip.add(I18nUtil.resolveKey("tooltip.hover_mode_will_consume_less_fuel_and_increase_air_mobility"));
 		super.addInformation(stack, worldIn, tooltip, flagIn);
 	}
 	

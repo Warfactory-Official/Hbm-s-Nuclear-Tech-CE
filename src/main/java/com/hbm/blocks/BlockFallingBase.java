@@ -1,6 +1,7 @@
 package com.hbm.blocks;
 
 import com.hbm.main.MainRegistry;
+import com.hbm.util.I18nUtil;
 import net.minecraft.block.BlockFalling;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
@@ -25,26 +26,26 @@ public class BlockFallingBase extends BlockFalling {
 	@Override
 	public void addInformation(ItemStack stack, World player, List<String> tooltip, ITooltipFlag advanced) {
 		if(this == ModBlocks.gravel_diamond){
-			tooltip.add("There is some kind of joke here,");
-			tooltip.add("but I can't quite tell what it is.");
+			tooltip.add(I18nUtil.resolveKey("tooltip.there_is_some_kind_of_joke_here"));
+			tooltip.add(I18nUtil.resolveKey("tooltip.but_i_can_t_quite_tell_what_it_is"));
 			tooltip.add("");
-			tooltip.add("Update, 2020-07-04:");
-			tooltip.add("We deny any implications of a joke on");
-			tooltip.add("the basis that it was so severely unfunny");
-			tooltip.add("that people started stabbing their eyes out.");
+			tooltip.add(I18nUtil.resolveKey("tooltip.update_2020_07_04"));
+			tooltip.add(I18nUtil.resolveKey("tooltip.we_deny_any_implications_of_a_joke_on"));
+			tooltip.add(I18nUtil.resolveKey("tooltip.the_basis_that_it_was_so_severely_unfunny"));
+			tooltip.add(I18nUtil.resolveKey("tooltip.that_people_started_stabbing_their_eyes_out"));
 			tooltip.add("");
-			tooltip.add("Update, 2020-17-04:");
-			tooltip.add("As it turns out, \"Diamond Gravel\" was");
-			tooltip.add("never really a thing, rendering what might");
-			tooltip.add("have been a joke as totally nonsensical.");
-			tooltip.add("We apologize for getting your hopes up with");
-			tooltip.add("this non-joke that hasn't been made.");
+			tooltip.add(I18nUtil.resolveKey("tooltip.update_2020_17_04"));
+			tooltip.add(I18nUtil.resolveKey("tooltip.as_it_turns_out_diamond_gravel_was"));
+			tooltip.add(I18nUtil.resolveKey("tooltip.never_really_a_thing_rendering_what_might"));
+			tooltip.add(I18nUtil.resolveKey("tooltip.have_been_a_joke_as_totally_nonsensical"));
+			tooltip.add(I18nUtil.resolveKey("tooltip.we_apologize_for_getting_your_hopes_up_with"));
+			tooltip.add(I18nUtil.resolveKey("tooltip.this_non_joke_that_hasn_t_been_made"));
 			tooltip.add("");
-			tooltip.add("i added an item for a joke that isn't even here, what am i, stupid? can't even tell the difference between gravel and a gavel, how did i not forget how to breathe yet?");
+			tooltip.add(I18nUtil.resolveKey("tooltip.i_added_an_item_for_a_joke_that_isn_t_even_here_what_am_i_stupid"));
 		}
 
 		if(this == ModBlocks.sand_boron){
-			tooltip.add("Used to reduce reactivity and increase cooldown in destroyed RBMK cores.");
+			tooltip.add(I18nUtil.resolveKey("tooltip.used_to_reduce_reactivity_and_increase_cooldown_in_destroyed_rbm"));
 		}
 	}
 	
