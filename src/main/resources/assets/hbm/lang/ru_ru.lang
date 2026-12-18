@@ -7794,6 +7794,7 @@ tile.rad_absorber.pink.name=Продвинутый поглотитель рад
 tile.rad_absorber.red.name=Усовершенствованный поглотитель радиации
 tile.rad_lava_block.name=Вулканическая лава
 tile.radar_screen.name=Экран радара
+tile.radio_autocal.name=Компьютер AUTOCAL
 tile.radio_telex.name=Телекс
 tile.radio_torch_controller.desc=Может принимать сигналы команд и передавать$их на подключенное устройство
 tile.radio_torch_controller.name=Контроллер редстоун-радио

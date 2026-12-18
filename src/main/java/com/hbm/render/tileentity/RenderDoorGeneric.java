@@ -401,6 +401,23 @@ public class RenderDoorGeneric extends TileEntitySpecialRenderer<TileEntityDoorG
 					GlStateManager.shadeModel(GL11.GL_FLAT);
 				}
 			};
+		} else if (item == Item.getItemFromBlock(ModBlocks.cargo_door)) {
+			return new ItemRenderBase() {
+				@Override
+				public void renderInventory() {
+					GlStateManager.translate(0, -4.5, 0);
+					GlStateManager.scale(3, 3, 3);
+				}
+
+				@Override
+				public void renderCommon() {
+					bindTexture(DefaultSkins.pheo_cargo_door_tex);
+					GlStateManager.shadeModel(GL11.GL_SMOOTH);
+					GlStateManager.rotate(90, 0, 1, 0);
+					ResourceManager.pheo_cargo_door.renderAll();
+					GlStateManager.shadeModel(GL11.GL_FLAT);
+				}
+			};
 		} else if (item == Item.getItemFromBlock(ModBlocks.silo_hatch)) {
 			return new ItemRenderBase() {
 				@Override

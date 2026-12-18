@@ -4653,6 +4653,7 @@ tile.pribris_digamma.name=Почорнілі уламки РБМК
 tile.pribris_radiating.name=Тліючі уламки РБМК
 tile.qe_containment.name=Двері камери QE
 tile.qe_sliding.name=Розсувні двері QE
+tile.radio_autocal.name=Комп’ютер AUTOCAL
 tile.radio_torch_receiver.name=Радіоприймач Redstone
 tile.radio_torch_sender.name=Відправник Redstone-over-Radio
 tile.radiobox.name=Розенберг Pest Control Box
