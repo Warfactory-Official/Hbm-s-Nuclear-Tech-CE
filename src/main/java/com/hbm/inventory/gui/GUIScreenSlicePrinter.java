@@ -4,6 +4,7 @@ import com.hbm.blocks.machine.BlockPWR;
 import com.hbm.blocks.machine.BlockPWR.TileEntityBlockPWR;
 import com.hbm.main.MainRegistry;
 import com.hbm.render.util.NTMImmediate;
+import com.hbm.util.I18nUtil;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.gui.GuiScreen;
@@ -78,7 +79,7 @@ public class GUIScreenSlicePrinter extends GuiScreen {
 		GuiScreen.drawRect(0, 0, width, height, 0xFFFF00FF);
 
 		if(yIndex >= sizeY) {
-			mc.player.sendMessage(new TextComponentString("Slices saved to: .minecraft/printer/" + dirname));
+			mc.player.sendMessage(new TextComponentString(I18nUtil.resolveKey("gui.slicePrinter.saved") + " .minecraft/printer/" + dirname));
 			mc.player.closeScreen();
 			return;
 		}

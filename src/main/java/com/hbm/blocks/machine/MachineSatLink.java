@@ -74,7 +74,7 @@ public class MachineSatLink extends BlockDummyable implements ILookOverlay {
 				TileEntityMachineSatLink link = (TileEntityMachineSatLink) te;
 
 				link.freq = ISatChip.getFreqS(held);
-				player.sendMessage(new TextComponentString(TextFormatting.YELLOW + "Set frequency to " + link.freq));
+				player.sendMessage(new net.minecraft.util.text.TextComponentTranslation("machine.satlink.set_frequency", link.freq).setStyle(new net.minecraft.util.text.Style().setColor(TextFormatting.YELLOW)));
 				world.playSound(null, pos, HBMSoundHandler.techBleep, SoundCategory.BLOCKS, 1F, 1F);
 
 				return true;

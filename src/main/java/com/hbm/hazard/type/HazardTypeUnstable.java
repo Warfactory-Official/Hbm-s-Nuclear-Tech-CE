@@ -101,10 +101,8 @@ public class HazardTypeUnstable implements IHazardType {
         } else if (this.timer != -1){
             final int scaled = scaledRadius(level, stack.getCount());
             tooltip.add("§4"+ I18nUtil.resolveKey("trait.unstable") + "§r");
-            tooltip.add("§cDecay Time: " + (this.timer / 20)
-                    + "s - Explosion Radius: " + scaled
-                    + "m§r");
-            tooltip.add("§cDecay: " + (getTimer(stack) * 100 / this.timer) + "%§r");
+            tooltip.add("§c" + I18nUtil.resolveKey("desc.decay.time", (this.timer / 20), scaled) + "§r");
+            tooltip.add("§c" + I18nUtil.resolveKey("desc.decay", (getTimer(stack) * 100 / this.timer)) + "§r");
         }
     }
 

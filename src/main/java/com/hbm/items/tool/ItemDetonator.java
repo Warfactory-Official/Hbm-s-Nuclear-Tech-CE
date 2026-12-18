@@ -14,6 +14,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.*;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.TextComponentTranslation;
+import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
 import org.apache.logging.log4j.Level;
 
@@ -73,7 +74,7 @@ public class ItemDetonator extends Item {
 		if(stack.getTagCompound() == null)
 		{
 			if(!world.isRemote)
-				player.sendMessage(new TextComponentTranslation("§c"+I18nUtil.resolveKey("chat.posnoseterror")+"§r"));
+				player.sendMessage(new TextComponentTranslation("chat.posnoseterror").setStyle(new net.minecraft.util.text.Style().setColor(TextFormatting.RED)));
 		} else {
 			 int x = stack.getTagCompound().getInteger("x");
 			 int y = stack.getTagCompound().getInteger("y");
@@ -88,12 +89,12 @@ public class ItemDetonator extends Item {
 					((IBomb)world.getBlockState(pos).getBlock()).explode(world, pos, player);
 		    		if(GeneralConfig.enableExtendedLogging)
 		    			MainRegistry.logger.log(Level.INFO, "[DET] Tried to detonate block at " + x + " / " + y + " / " + z + " by " + player.getDisplayName() + "!");
-		    		player.sendMessage(new TextComponentTranslation("§2["+I18nUtil.resolveKey("chat.detonated")+"]"+"§r"));
+				player.sendMessage(new TextComponentTranslation("chat.detonated").setStyle(new net.minecraft.util.text.Style().setColor(TextFormatting.DARK_GREEN)));
 				}
 			 } else {
 				if(!world.isRemote)
 				{
-					player.sendMessage(new TextComponentTranslation("§c"+I18nUtil.resolveKey("chat.postoofarerror")+"§r"));
+					player.sendMessage(new TextComponentTranslation("chat.postoofarerror").setStyle(new net.minecraft.util.text.Style().setColor(TextFormatting.RED)));
 				}
 			 }
 		}

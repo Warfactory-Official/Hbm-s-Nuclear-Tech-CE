@@ -1,6 +1,7 @@
 package com.hbm.items.food;
 
 import com.hbm.items.ModItems;
+import com.hbm.util.I18nUtil;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.item.ItemFood;
 import net.minecraft.item.ItemStack;
@@ -21,8 +22,8 @@ public class ItemNugget extends ItemFood {
 	@Override
 	public void addInformation(ItemStack stack, World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
 		if(this == ModItems.gun_moist_nugget){
-			tooltip.add("A Mosin-Na...no wait, it's");
-			tooltip.add("just a moist nugget.");
+			tooltip.add(I18nUtil.resolveKey("tooltip.a_mosin_na_no_wait_it_s"));
+			tooltip.add(I18nUtil.resolveKey("tooltip.just_a_moist_nugget"));
 		}
 	}
 	

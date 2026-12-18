@@ -121,7 +121,7 @@ public class MachineFluidTank extends BlockDummyable implements IPersistentInfoP
 
 					tank.tank.setTankType(type);
 					tank.markDirty();
-					player.sendMessage(new TextComponentString("Changed type to ")
+					player.sendMessage(new TextComponentTranslation("chat.changedTypeTo")
 							.setStyle(new Style().setColor(TextFormatting.YELLOW))
 							.appendSibling(new TextComponentTranslation(type.getConditionalName()))
 							.appendSibling(new TextComponentString("!")));

@@ -1,6 +1,7 @@
 package com.hbm.items.tool;
 
 import com.hbm.Tags;
+import com.hbm.util.I18nUtil;
 import com.hbm.inventory.fluid.FluidType;
 import com.hbm.inventory.fluid.Fluids;
 import com.hbm.items.ModItems;
@@ -72,7 +73,7 @@ public class ItemGasCanister extends Item {
 	
 	@Override
 	public void addInformation(ItemStack stack, World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
-		tooltip.add("1000/1000 mB");
+		tooltip.add(I18nUtil.resolveKey("tooltip.1000_1000_mb"));
 	}
 	
 	@Override

@@ -1,6 +1,7 @@
 package com.hbm.blocks.machine;
 
 import com.hbm.blocks.BlockDummyable;
+import com.hbm.util.I18nUtil;
 import com.hbm.blocks.ModBlocks;
 import com.hbm.lib.ForgeDirection;
 import com.hbm.main.MainRegistry;
@@ -91,7 +92,7 @@ public class MachineMiningLaser extends BlockDummyable {
 	
 	@Override
 	public void addInformation(ItemStack stack, World player, List<String> tooltip, ITooltipFlag advanced) {
-		tooltip.add("3x3x3 Multiblock");
-		tooltip.add("Only placeable on a ceiling.");
+		tooltip.add(I18nUtil.resolveKey("tooltip.3x3x3_multiblock"));
+		tooltip.add(I18nUtil.resolveKey("tooltip.only_placeable_on_a_ceiling"));
 	}
 }

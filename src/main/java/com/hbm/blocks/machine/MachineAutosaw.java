@@ -87,7 +87,7 @@ public class MachineAutosaw extends BlockContainer
           Objects.requireNonNull(saw).tank.setTankType(type);
           saw.markDirty();
           player.sendMessage(
-              new TextComponentString("Changed type to ")
+              new TextComponentTranslation("chat.changedTypeTo")
                   .appendSibling(new TextComponentTranslation(type.getConditionalName()))
                   .appendSibling(new TextComponentString("!"))
                   .setStyle(new Style().setColor(TextFormatting.YELLOW)));

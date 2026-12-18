@@ -1,6 +1,7 @@
 package com.hbm.items.special;
 
 import com.hbm.items.ModItems;
+import com.hbm.util.I18nUtil;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -47,9 +48,9 @@ public class ItemFusionShield extends Item {
 		long damage = getShieldDamage(stack);
 		int percent = (int) ((maxDamage - damage) * 100 / maxDamage);
 
-		tooltip.add("Durability: " + (maxDamage - damage) + "/" + maxDamage + " (" + percent + "%)");
+		tooltip.add(I18nUtil.resolveKey("desc.durability.percent", (maxDamage - damage), maxDamage, percent));
 
-		tooltip.add("Maximum Plasma Heat: " + TextFormatting.RED + "" + maxTemp + "°C");
+		tooltip.add(I18nUtil.resolveKey("desc.max.plasma.heat", TextFormatting.RED + "", maxTemp));
 	}
 	
 	@Override

@@ -10,6 +10,7 @@ import net.minecraftforge.fml.relauncher.Side;
 import net.minecraft.command.ICommandSender;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.text.TextComponentString;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraftforge.client.ClientCommandHandler;
 import org.jetbrains.annotations.NotNull;
@@ -39,17 +40,17 @@ public class CommandReloadClient extends CommandReloadConfig {
     @Override public void help(ICommandSender sender, String[] args) {
         if(args.length >= 2) {
             String command = args[1];
-            if("help".equals(command)) sender.sendMessage(new TextComponentString(TextFormatting.YELLOW + "Shows usage for /ntmclient subcommands."));
-            if("list".equals(command)) sender.sendMessage(new TextComponentString(TextFormatting.YELLOW + "Shows all client variable names and values."));
-            if("reload".equals(command)) sender.sendMessage(new TextComponentString(TextFormatting.YELLOW + "Reads client variables from the config file."));
-            if("get".equals(command)) sender.sendMessage(new TextComponentString(TextFormatting.YELLOW + "Shows value for the specified variable name."));
-            if("set".equals(command)) sender.sendMessage(new TextComponentString(TextFormatting.YELLOW + "Sets a variable's value and saves it to the config file."));
+            if("help".equals(command)) sender.sendMessage(new TextComponentTranslation("command.hbm.reload.help"));
+            if("list".equals(command)) sender.sendMessage(new TextComponentTranslation("command.hbm.reload.list"));
+            if("reload".equals(command)) sender.sendMessage(new TextComponentTranslation("command.hbm.reload.reload"));
+            if("get".equals(command)) sender.sendMessage(new TextComponentTranslation("command.hbm.reload.get"));
+            if("set".equals(command)) sender.sendMessage(new TextComponentTranslation("command.hbm.reload.set"));
         } else {
-            sender.sendMessage(new TextComponentString(TextFormatting.YELLOW + "/ntmclient " + TextFormatting.GOLD + "help " + TextFormatting.RED + "<command>"));
-            sender.sendMessage(new TextComponentString(TextFormatting.YELLOW + "/ntmclient " + TextFormatting.GOLD + "list"));
-            sender.sendMessage(new TextComponentString(TextFormatting.YELLOW + "/ntmclient " + TextFormatting.GOLD + "reload"));
-            sender.sendMessage(new TextComponentString(TextFormatting.YELLOW + "/ntmclient " + TextFormatting.GOLD + "get " + TextFormatting.RED + "<name>"));
-            sender.sendMessage(new TextComponentString(TextFormatting.YELLOW + "/ntmclient " + TextFormatting.GOLD + "set " + TextFormatting.RED + "<name> <value>"));
+            sender.sendMessage(new TextComponentTranslation("command.hbm.reload.usage_help", "ntmclient"));
+            sender.sendMessage(new TextComponentTranslation("command.hbm.reload.usage_simple", "ntmclient", "list"));
+            sender.sendMessage(new TextComponentTranslation("command.hbm.reload.usage_simple", "ntmclient", "reload"));
+            sender.sendMessage(new TextComponentTranslation("command.hbm.reload.usage_arg", "ntmclient", "get", "<name>"));
+            sender.sendMessage(new TextComponentTranslation("command.hbm.reload.usage_arg", "ntmclient", "set", "<name> <value>"));
         }
     }
 

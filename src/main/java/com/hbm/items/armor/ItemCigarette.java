@@ -1,5 +1,7 @@
 package com.hbm.items.armor;
 
+import com.hbm.util.I18nUtil;
+
 import com.hbm.capability.HbmLivingProps;
 import com.hbm.handler.threading.PacketThreading;
 import com.hbm.items.ModItems;
@@ -114,7 +116,7 @@ public class ItemCigarette extends Item {
                     TextFormatting.LIGHT_PURPLE + "",
             };
             int len = 2000;
-            tooltip.add("This can't be good for me, but I feel " + colors[(int) (System.currentTimeMillis() % len * colors.length / len)] + "GREAT");
+            tooltip.add(I18nUtil.resolveKey("tooltip.cigarette.great") + " " + colors[(int) (System.currentTimeMillis() % len * colors.length / len)] + I18nUtil.resolveKey("tooltip.cigarette.great.word"));
         }
     }
 }

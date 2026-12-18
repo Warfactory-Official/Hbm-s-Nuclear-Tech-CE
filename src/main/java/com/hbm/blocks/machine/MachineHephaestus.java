@@ -91,7 +91,7 @@ public class MachineHephaestus extends BlockDummyable implements ILookOverlay {
                         corePos.getY(), corePos.getZ(), player.getHeldItem(EnumHand.MAIN_HAND));
                 heatex.input.setTankType(type);
                 heatex.markDirty();
-                player.sendMessage(new TextComponentString("Changed type to ").setStyle(new Style().setColor(TextFormatting.YELLOW)).appendSibling(new TextComponentTranslation(type.getConditionalName())).appendSibling(new TextComponentString("!")));
+                player.sendMessage(new TextComponentTranslation("chat.changedTypeTo").setStyle(new Style().setColor(TextFormatting.YELLOW)).appendSibling(new TextComponentTranslation(type.getConditionalName())).appendSibling(new TextComponentString("!")));
                 return true;
             }
             return false;

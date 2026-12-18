@@ -1,6 +1,7 @@
 package com.hbm.blocks.bomb;
 
 import com.hbm.blocks.ModBlocks;
+import com.hbm.util.I18nUtil;
 import com.hbm.config.BombConfig;
 import com.hbm.entity.effect.EntityNukeTorex;
 import com.hbm.entity.logic.EntityBalefire;
@@ -93,19 +94,19 @@ public class DetCord extends Block implements IBomb {
 	public void addInformation(ItemStack stack, World player, List<String> tooltip, ITooltipFlag advanced) {
 		if(this == ModBlocks.det_n2){
 			tooltip.add("§c[Extreme Bomb]§r");
-			tooltip.add(" §eRadius: "+((int)(BombConfig.n2Radius/12) * 5)+"m§r");
+			tooltip.add(" §e" + I18nUtil.resolveKey("desc.radius", ((int)(BombConfig.n2Radius/12) * 5)) + "§r");
 		}
 		if(this == ModBlocks.det_nuke){
 			tooltip.add("§2[Nuclear Bomb]§r");
-			tooltip.add(" §eRadius: "+BombConfig.missileRadius+"m§r");
+			tooltip.add(" §e" + I18nUtil.resolveKey("desc.radius", BombConfig.missileRadius) + "§r");
 			if(!BombConfig.disableNuclear){
 				tooltip.add("§2[Fallout]§r");
-				tooltip.add(" §aRadius: "+(int)BombConfig.missileRadius*(1+BombConfig.falloutRange/100)+"m§r");
+				tooltip.add(" §a" + I18nUtil.resolveKey("desc.radius", (int)BombConfig.missileRadius*(1+BombConfig.falloutRange/100)) + "§r");
 			}
 		}
 		if(this == ModBlocks.det_bale){
 			tooltip.add("§a[Balefire Bomb]§r");
-			tooltip.add(" §eRadius: 130m§r");
+			tooltip.add(I18nUtil.resolveKey("tooltip.balefire_radius"));
 		}
 	}
 }

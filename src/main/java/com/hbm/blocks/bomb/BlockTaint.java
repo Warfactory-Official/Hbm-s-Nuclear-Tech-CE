@@ -1,6 +1,7 @@
 package com.hbm.blocks.bomb;
 
 import com.hbm.blocks.BlockBase;
+import com.hbm.util.I18nUtil;
 import com.hbm.config.CompatibilityConfig;
 import com.hbm.entity.mob.EntityCreeperTainted;
 import com.hbm.entity.mob.EntityTaintCrab;
@@ -153,7 +154,7 @@ public class BlockTaint extends BlockBase {
 	
 	@Override
 	public void addInformation(ItemStack stack, World player, List<String> tooltip, ITooltipFlag advanced) {
-		tooltip.add("DO NOT TOUCH, BREATHE OR STARE AT.");
+		tooltip.add(I18nUtil.resolveKey("tooltip.do_not_touch_breathe_or_stare_at"));
 	}
 
 	@Override

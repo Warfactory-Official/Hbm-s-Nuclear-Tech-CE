@@ -18,6 +18,7 @@ import net.minecraft.util.SoundCategory;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.Style;
 import net.minecraft.util.text.TextComponentString;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
@@ -91,8 +92,8 @@ public class BlockGraphiteNeutronDetector extends BlockGraphiteDrilledTE {
                 } else {
                     TileEntityPileNeutronDetector pile = (TileEntityPileNeutronDetector) world.getTileEntity(pos);
                     if (pile != null) {
-                        player.sendMessage(new TextComponentString("CP1 FUEL ASSEMBLY " + x + " " + y + " " + z).setStyle(new Style().setColor(TextFormatting.GOLD)));
-                        player.sendMessage(new TextComponentString("FLUX: " + pile.lastNeutrons + "/" + pile.maxNeutrons).setStyle(new Style().setColor(TextFormatting.YELLOW)));
+                        player.sendMessage(new TextComponentTranslation("block.graphite.assembly", x, y, z).setStyle(new Style().setColor(TextFormatting.GOLD)));
+                        player.sendMessage(new TextComponentTranslation("block.graphite.flux_ratio", pile.lastNeutrons, pile.maxNeutrons).setStyle(new Style().setColor(TextFormatting.YELLOW)));
                     }
                 }
             }

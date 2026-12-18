@@ -1,6 +1,7 @@
 package com.hbm.items.food;
 
 import com.google.common.collect.ImmutableMap;
+import com.hbm.util.I18nUtil;
 import com.hbm.Tags;
 import com.hbm.items.ClaimedModelLocationRegistry;
 import com.hbm.items.IClaimedModelLocation;
@@ -49,15 +50,15 @@ public class ItemTemFlakes extends ItemFood implements IDynamicModels, IClaimedM
 	public void addInformation(ItemStack stack, World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
 		if(stack.getItemDamage() == 0)
 		{
-			tooltip.add("Heals 2HP DISCOUNT FOOD OF TEM!!!");
+			tooltip.add(I18nUtil.resolveKey("tooltip.heals_2hp_discount_food_of_tem"));
 		}
 		if(stack.getItemDamage() == 1)
 		{
-			tooltip.add("Heals 2HP food of tem");
+			tooltip.add(I18nUtil.resolveKey("tooltip.heals_2hp_food_of_tem"));
 		}
 		if(stack.getItemDamage() == 2)
 		{
-			tooltip.add("Heals food of tem (expensiv)");
+			tooltip.add(I18nUtil.resolveKey("tooltip.heals_food_of_tem_expensiv"));
 		}
 	}
 

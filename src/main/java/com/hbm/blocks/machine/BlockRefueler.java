@@ -91,7 +91,7 @@ public class BlockRefueler extends BlockContainerBakeable {
                 refueler.tank.setTankType(type);
                 refueler.markDirty();
 
-                ITextComponent msg = new TextComponentString("Changed type to ")
+                ITextComponent msg = new TextComponentTranslation("chat.changedTypeTo")
                         .setStyle(new Style().setColor(TextFormatting.YELLOW))
                         .appendSibling(new TextComponentTranslation(type.getConditionalName()))
                         .appendSibling(new TextComponentString("!"));

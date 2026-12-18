@@ -1,6 +1,7 @@
 package com.hbm.blocks.machine;
 
 import com.hbm.blocks.ModBlocks;
+import com.hbm.util.I18nUtil;
 import com.hbm.items.ModItems;
 import com.hbm.lib.HBMSoundHandler;
 import com.hbm.tileentity.machine.TileEntityRadiobox;
@@ -184,7 +185,7 @@ public class Radiobox extends BlockContainer {
     @Override
     public void addInformation(@NotNull ItemStack stack, World player, @NotNull List<String> tooltip, @NotNull ITooltipFlag advanced) {
         super.addInformation(stack, player, tooltip, advanced);
-        tooltip.add("Right click when powered to kill all hostile mobs in 15m radius.");
-        tooltip.add("Right click with Spark-battery to make it selfcharging.");
+        tooltip.add(I18nUtil.resolveKey("tooltip.right_click_when_powered_to_kill_all_hostile_mobs_in_15m_radius"));
+        tooltip.add(I18nUtil.resolveKey("tooltip.right_click_with_spark_battery_to_make_it_selfcharging"));
     }
 }

@@ -24,6 +24,8 @@ import net.minecraft.util.EnumFacing;
 import net.minecraft.util.EnumHand;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.TextComponentString;
+import net.minecraft.util.text.Style;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
@@ -96,7 +98,7 @@ public class MachineThresher extends BlockContainer implements ILookOverlay, ITo
 
 				thresher.tank.setTankType(type);
 				thresher.markDirty();
-				player.sendMessage(new TextComponentString(TextFormatting.YELLOW + "Set fluid to " + I18nUtil.resolveKey(type.getTranslationKey())));
+				player.sendMessage(new TextComponentTranslation("machine.thresher.set_fluid", new TextComponentTranslation(type.getTranslationKey())).setStyle(new net.minecraft.util.text.Style().setColor(TextFormatting.YELLOW)));
 				return true;
 			}
 		}
@@ -117,7 +119,7 @@ public class MachineThresher extends BlockContainer implements ILookOverlay, ITo
 		thresher.markDirty();
 
 		if(!world.isRemote) {
-			player.sendMessage(new TextComponentString(TextFormatting.YELLOW + (thresher.isSuspended ? "Suspended" : "Resumed")));
+			player.sendMessage(new TextComponentTranslation(thresher.isSuspended ? "tile.machine_thresher.suspended" : "tile.machine_thresher.resumed").setStyle(new Style().setColor(TextFormatting.YELLOW)));
 		}
 
 		return true;
@@ -125,7 +127,7 @@ public class MachineThresher extends BlockContainer implements ILookOverlay, ITo
 
 	@Override
 	public void addInformation(ItemStack stack, World world, List<String> list, ITooltipFlag flag) {
-		list.add(TextFormatting.GOLD + "Use screwdriver to suspend operation");
+		list.add(TextFormatting.GOLD + I18nUtil.resolveKey("machine.thresher.screwdriver"));
 	}
 
 	@Override
@@ -138,7 +140,7 @@ public class MachineThresher extends BlockContainer implements ILookOverlay, ITo
 
 		List<String> text = new ArrayList<>();
 		text.add(thresher.tank.getFill() + " / " + thresher.tank.getMaxFill() + "mB " + I18nUtil.resolveKey(thresher.tank.getTankType().getTranslationKey()));
-		if(thresher.isSuspended) text.add(TextFormatting.RED + "Suspended");
+		if(thresher.isSuspended) text.add(TextFormatting.RED + I18nUtil.resolveKey("tile.machine_thresher.suspended"));
 
 		ILookOverlay.printGeneric(event, I18nUtil.resolveKey(getTranslationKey() + ".name"), 0xffff00, 0x404000, text);
 	}

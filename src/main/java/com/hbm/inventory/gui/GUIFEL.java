@@ -59,9 +59,9 @@ public class GUIFEL extends GuiInfoContainer {
 		this.fontRenderer.drawString(I18n.format("container.inventory"), 8, this.ySize - 98, 4210752);
 		
 		if(fel.missingValidSilex && fel.isOn) {
-			this.fontRenderer.drawString(I18n.format("ERR."), 55 + this.xSize / 2 - this.fontRenderer.getStringWidth(name) / 2, 9, 0xFF0000);
+			this.fontRenderer.drawString(I18n.format("gui.fel.error"), 55 + this.xSize / 2 - this.fontRenderer.getStringWidth(name) / 2, 9, 0xFF0000);
 		} else if(fel.isOn) {
-			this.fontRenderer.drawString(I18n.format("LIVE"), 54 + this.xSize / 2 - this.fontRenderer.getStringWidth(name) / 2, 9, 0x00FF00);
+			this.fontRenderer.drawString(I18n.format("gui.fel.live"), 54 + this.xSize / 2 - this.fontRenderer.getStringWidth(name) / 2, 9, 0x00FF00);
 		}
 	}
 

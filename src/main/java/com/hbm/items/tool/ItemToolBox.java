@@ -23,6 +23,7 @@ import net.minecraft.util.EnumHand;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.text.Style;
 import net.minecraft.util.text.TextComponentString;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
@@ -96,7 +97,7 @@ public class ItemToolBox extends Item implements IGUIProvider {
             ItemStack hotbarStack = player.inventory.getStackInSlot(playerSlotIndex);
 
             if (hotbarStack.getItem() instanceof ItemToolBox) { // Warn if you're trying to toolbox a toolbox, and drop the extra toolbox
-                if (!extraToolboxWarn) player.sendMessage(new TextComponentString(I18n.format("item.toolbox.error_toolbox_toolbox")).setStyle(new Style().setColor(TextFormatting.RED)));
+                if (!extraToolboxWarn) player.sendMessage(new TextComponentTranslation("item.toolbox.error_toolbox_toolbox").setStyle(new Style().setColor(TextFormatting.RED)));
                 extraToolboxWarn = true;
                 player.dropItem(hotbarStack, true, true);
                 player.inventory.removeStackFromSlot(playerSlotIndex);

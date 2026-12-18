@@ -1,6 +1,7 @@
 package com.hbm.items.gear;
 
 import com.hbm.capability.HbmCapability;
+import com.hbm.util.I18nUtil;
 import com.hbm.capability.HbmCapability.IHBMData;
 import com.hbm.handler.ArmorUtil;
 import com.hbm.handler.HbmKeybinds.EnumKeybind;
@@ -37,8 +38,8 @@ public class JetpackVectorized extends JetpackFueledBase {
 
 	@Override
 	public void addInformation(ItemStack stack, World worldIn, List<String> tooltip, ITooltipFlag flagIn){
-		tooltip.add("High-mobility jetpack.");
-		tooltip.add("Higher fuel consumption.");
+		tooltip.add(I18nUtil.resolveKey("tooltip.high_mobility_jetpack"));
+		tooltip.add(I18nUtil.resolveKey("tooltip.higher_fuel_consumption"));
 		super.addInformation(stack, worldIn, tooltip, flagIn);
 	}
 	

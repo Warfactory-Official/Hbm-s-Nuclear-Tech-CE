@@ -1,6 +1,7 @@
 package com.hbm.blocks.generic;
 
 import com.hbm.blocks.ModBlocks;
+import com.hbm.util.I18nUtil;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockHorizontal;
 import net.minecraft.block.material.Material;
@@ -33,7 +34,7 @@ public class Guide extends Block {
 
     @Override
     public void addInformation(ItemStack stack, World player, List<String> tooltip, ITooltipFlag advanced) {
-        tooltip.add("\"Yeah no I think the wiki has details on that\"");
+        tooltip.add(I18nUtil.resolveKey("tooltip.yeah_no_i_think_the_wiki_has_details_on_that"));
     }
 
     @Override

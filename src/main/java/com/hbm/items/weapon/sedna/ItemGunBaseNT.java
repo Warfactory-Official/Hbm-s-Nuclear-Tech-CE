@@ -1,6 +1,7 @@
 package com.hbm.items.weapon.sedna;
 
 import com.hbm.handler.HbmKeybinds;
+import com.hbm.util.I18nUtil;
 import com.hbm.interfaces.IItemHUD;
 import com.hbm.inventory.RecipesCommon;
 import com.hbm.inventory.gui.GUIWeaponTable;
@@ -193,7 +194,7 @@ public class ItemGunBaseNT extends Item implements IKeybindReceiver, IEquipRecei
     public void addInformation(@NotNull ItemStack stack, @Nullable World worldIn, @NotNull List<String> tooltip, @NotNull ITooltipFlag flagIn) {
         EntityPlayer player = Minecraft.getMinecraft().player;
         if (player == null) {
-            tooltip.add("Error: Player not found");
+            tooltip.add(I18nUtil.resolveKey("tooltip.error_player_not_found"));
             return;
         }
 
@@ -203,20 +204,20 @@ public class ItemGunBaseNT extends Item implements IKeybindReceiver, IEquipRecei
             for (Receiver rec : config.getReceivers(stack)) {
                 IMagazine mag = rec.getMagazine(stack);
                 if(!(mag instanceof MagazineInfinite)) {
-                    tooltip.add("Ammo: " + mag.getIconForHUD(stack, player).getDisplayName() + " " + mag.reportAmmoStateForHUD(stack, player));
+                    tooltip.add(I18nUtil.resolveKey("desc.ammo", mag.getIconForHUD(stack, player).getDisplayName() + " " + mag.reportAmmoStateForHUD(stack, player)));
                 }
                 float dmg = rec.getBaseDamage(stack);
-                tooltip.add("Base Damage: " + FORMAT_DMG.format(dmg));
+                tooltip.add(I18nUtil.resolveKey("desc.base.damage", FORMAT_DMG.format(dmg)));
                 if (mag.getType(stack, player.inventory) instanceof BulletConfig bullet) {
                     int min = (int) (bullet.projectilesMin * rec.getSplitProjectiles(stack));
                     int max = (int) (bullet.projectilesMax * rec.getSplitProjectiles(stack));
-                    tooltip.add("Damage with current ammo: " + FORMAT_DMG.format(dmg * bullet.damageMult) + (min > 1 ? (" x" + (min != max ? (min + "-" + max) : min)) : ""));
+                    tooltip.add(I18nUtil.resolveKey("desc.current.damage", FORMAT_DMG.format(dmg * bullet.damageMult) + (min > 1 ? (" x" + (min != max ? (min + "-" + max) : min)) : "")));
                 }
             }
             float maxDura = config.getDurability(stack);
             if(maxDura > 0) {
                 int dura = MathHelper.clamp((int)((maxDura - getWear(stack, i)) * 100 / maxDura), 0, 100);
-                tooltip.add("Condition: " + dura + "%");
+                tooltip.add(I18nUtil.resolveKey("desc.condition", dura));
             }
 
             for(ItemStack upgrade : XWeaponModManager.getUpgradeItems(stack, i)) {

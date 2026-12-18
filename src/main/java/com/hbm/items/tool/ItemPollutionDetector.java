@@ -5,12 +5,13 @@ import com.hbm.handler.pollution.PollutionHandler.PollutionData;
 import com.hbm.handler.pollution.PollutionHandler.PollutionType;
 import com.hbm.items.ItemBakedBase;
 import com.hbm.packet.PacketDispatcher;
+import com.hbm.util.I18nUtil;
 
 import com.hbm.packet.toclient.PlayerInformPacketLegacy;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
-import net.minecraft.util.text.TextComponentString;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
 
@@ -33,9 +34,9 @@ public class ItemPollutionDetector extends ItemBakedBase {
         float heavymetal = ((int) (data.pollution[PollutionType.HEAVYMETAL.ordinal()] * 100)) / 100F;
         float fallout = ((int) (data.pollution[PollutionType.FALLOUT.ordinal()] * 100)) / 100F;
 
-        PacketDispatcher.wrapper.sendTo(new PlayerInformPacketLegacy(new TextComponentString(TextFormatting.YELLOW + "Soot: " + soot), 100, 4000), (EntityPlayerMP) entityIn);
-        PacketDispatcher.wrapper.sendTo(new PlayerInformPacketLegacy(new TextComponentString(TextFormatting.YELLOW + "Poison: " + poison), 101, 4000), (EntityPlayerMP) entityIn);
-        PacketDispatcher.wrapper.sendTo(new PlayerInformPacketLegacy(new TextComponentString(TextFormatting.YELLOW + "Heavy metal: " + heavymetal), 102, 4000), (EntityPlayerMP) entityIn);
-        PacketDispatcher.wrapper.sendTo(new PlayerInformPacketLegacy(new TextComponentString(TextFormatting.YELLOW + "Fallout: " + fallout), 103, 4000), (EntityPlayerMP) entityIn);
+        PacketDispatcher.wrapper.sendTo(new PlayerInformPacketLegacy(new TextComponentTranslation("item.pollution_detector.soot", soot).setStyle(new net.minecraft.util.text.Style().setColor(TextFormatting.YELLOW)), 100, 4000), (EntityPlayerMP) entityIn);
+        PacketDispatcher.wrapper.sendTo(new PlayerInformPacketLegacy(new TextComponentTranslation("item.pollution_detector.poison", poison).setStyle(new net.minecraft.util.text.Style().setColor(TextFormatting.YELLOW)), 101, 4000), (EntityPlayerMP) entityIn);
+        PacketDispatcher.wrapper.sendTo(new PlayerInformPacketLegacy(new TextComponentTranslation("item.pollution_detector.heavy_metal", heavymetal).setStyle(new net.minecraft.util.text.Style().setColor(TextFormatting.YELLOW)), 102, 4000), (EntityPlayerMP) entityIn);
+        PacketDispatcher.wrapper.sendTo(new PlayerInformPacketLegacy(new TextComponentTranslation("item.pollution_detector.fallout", fallout).setStyle(new net.minecraft.util.text.Style().setColor(TextFormatting.YELLOW)), 103, 4000), (EntityPlayerMP) entityIn);
     }
 }

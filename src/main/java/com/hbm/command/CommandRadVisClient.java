@@ -2,11 +2,13 @@ package com.hbm.command;
 
 import com.hbm.handler.radiation.RadVisOverlay;
 import net.minecraft.command.CommandBase;
+import net.minecraft.client.resources.I18n;
 import net.minecraft.command.ICommandSender;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.TextComponentString;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraftforge.client.IClientCommand;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
@@ -24,21 +26,7 @@ public class CommandRadVisClient extends CommandBase implements IClientCommand {
 
     @Override
     public String getUsage(ICommandSender sender) {
-        return """
-                Usage:
-                 /radvis on|off
-                 /radvis radius <rChunks>
-                 /radvis mode <wire|slice|sections|pockets|state|errors>
-                 /radvis y <auto|0-255>
-                 /radvis depth <on|off>
-                 /radvis alpha <0.0-1.0>
-                 /radvis verify <on|off>
-                 /radvis verifyInterval <ticks>
-                 /radvis anchor <auto|here|x y z>
-                 /radvis reset
-                 /radvis clearcaches
-                 /radvis filterBox <dx> <dy> <dz>
-                """;
+        return I18n.format("command.hbm.radvis.usage");
     }
 
     @Override
@@ -59,7 +47,7 @@ public class CommandRadVisClient extends CommandBase implements IClientCommand {
     @Override
     public void execute(MinecraftServer server, ICommandSender sender, String[] args) {
         if (args.length < 1) {
-            sender.sendMessage(new TextComponentString(getUsage(sender)));
+            sender.sendMessage(new TextComponentTranslation("command.hbm.radvis.usage"));
             return;
         }
 
@@ -68,128 +56,128 @@ public class CommandRadVisClient extends CommandBase implements IClientCommand {
         switch (sub) {
             case "on" -> {
                 cfg.enabled = true;
-                sender.sendMessage(new TextComponentString("RadVis enabled."));
+                sender.sendMessage(new TextComponentTranslation("command.hbm.radvis.enabled"));
             }
             case "off" -> {
                 cfg.enabled = false;
-                sender.sendMessage(new TextComponentString("RadVis disabled."));
+                sender.sendMessage(new TextComponentTranslation("command.hbm.radvis.disabled"));
             }
             case "radius" -> {
                 if (args.length < 2) {
-                    sender.sendMessage(new TextComponentString(getUsage(sender)));
+                    sender.sendMessage(new TextComponentTranslation("command.hbm.radvis.usage"));
                     return;
                 }
                 Integer r = parseIntSafe(args[1]);
                 if (r == null) {
-                    sender.sendMessage(new TextComponentString("Invalid radius: " + args[1]));
+                    sender.sendMessage(new TextComponentTranslation("command.hbm.radvis.invalid_radius", args[1]));
                     return;
                 }
                 r = Math.max(0, Math.min(8, r));
                 cfg.radiusChunks = r;
-                sender.sendMessage(new TextComponentString("RadVis radius set to " + r + " chunks."));
+                sender.sendMessage(new TextComponentTranslation("command.hbm.radvis.radius", r));
             }
             case "mode" -> {
                 if (args.length < 2) {
-                    sender.sendMessage(new TextComponentString(getUsage(sender)));
+                    sender.sendMessage(new TextComponentTranslation("command.hbm.radvis.usage"));
                     return;
                 }
                 RadVisOverlay.Mode mode = parseMode(args[1]);
                 if (mode == null) {
-                    sender.sendMessage(new TextComponentString("Unknown mode: " + args[1]));
+                    sender.sendMessage(new TextComponentTranslation("command.hbm.radvis.unknown_mode", args[1]));
                     return;
                 }
                 cfg.mode = mode;
-                sender.sendMessage(new TextComponentString("RadVis mode set to " + mode.name().toLowerCase() + "."));
+                sender.sendMessage(new TextComponentTranslation("command.hbm.radvis.mode", mode.name().toLowerCase()));
             }
             case "y" -> {
                 if (args.length < 2) {
-                    sender.sendMessage(new TextComponentString(getUsage(sender)));
+                    sender.sendMessage(new TextComponentTranslation("command.hbm.radvis.usage"));
                     return;
                 }
                 if ("auto".equalsIgnoreCase(args[1])) {
                     cfg.sliceAutoY = true;
-                    sender.sendMessage(new TextComponentString("RadVis slice Y set to auto."));
+                    sender.sendMessage(new TextComponentTranslation("command.hbm.radvis.y_auto"));
                 } else {
                     Integer y = parseIntSafe(args[1]);
                     if (y == null) {
-                        sender.sendMessage(new TextComponentString("Invalid Y: " + args[1]));
+                        sender.sendMessage(new TextComponentTranslation("command.hbm.radvis.invalid_y", args[1]));
                         return;
                     }
                     y = Math.max(0, Math.min(255, y));
                     cfg.sliceAutoY = false;
                     cfg.sliceY = y;
-                    sender.sendMessage(new TextComponentString("RadVis slice Y set to " + y + "."));
+                    sender.sendMessage(new TextComponentTranslation("command.hbm.radvis.y", y));
                 }
             }
             case "depth" -> {
                 if (args.length < 2) {
-                    sender.sendMessage(new TextComponentString(getUsage(sender)));
+                    sender.sendMessage(new TextComponentTranslation("command.hbm.radvis.usage"));
                     return;
                 }
                 Boolean v = parseToggle(args[1]);
                 if (v == null) {
-                    sender.sendMessage(new TextComponentString("Invalid depth value: " + args[1]));
+                    sender.sendMessage(new TextComponentTranslation("command.hbm.radvis.invalid_depth", args[1]));
                     return;
                 }
                 cfg.depth = v;
-                sender.sendMessage(new TextComponentString("RadVis depth " + (v ? "on" : "off") + "."));
+                sender.sendMessage(new TextComponentTranslation("command.hbm.radvis.depth", v ? "on" : "off"));
             }
             case "alpha" -> {
                 if (args.length < 2) {
-                    sender.sendMessage(new TextComponentString(getUsage(sender)));
+                    sender.sendMessage(new TextComponentTranslation("command.hbm.radvis.usage"));
                     return;
                 }
                 Float v = parseFloatSafe(args[1]);
                 if (v == null) {
-                    sender.sendMessage(new TextComponentString("Invalid alpha: " + args[1]));
+                    sender.sendMessage(new TextComponentTranslation("command.hbm.radvis.invalid_alpha", args[1]));
                     return;
                 }
                 v = Math.max(0.0f, Math.min(1.0f, v));
                 cfg.alpha = v;
-                sender.sendMessage(new TextComponentString("RadVis alpha set to " + v + "."));
+                sender.sendMessage(new TextComponentTranslation("command.hbm.radvis.alpha", v));
             }
             case "verify" -> {
                 if (args.length < 2) {
-                    sender.sendMessage(new TextComponentString(getUsage(sender)));
+                    sender.sendMessage(new TextComponentTranslation("command.hbm.radvis.usage"));
                     return;
                 }
                 Boolean v = parseToggle(args[1]);
                 if (v == null) {
-                    sender.sendMessage(new TextComponentString("Invalid verify value: " + args[1]));
+                    sender.sendMessage(new TextComponentTranslation("command.hbm.radvis.invalid_verify", args[1]));
                     return;
                 }
                 cfg.verify = v;
-                sender.sendMessage(new TextComponentString("RadVis verify " + (v ? "on" : "off") + "."));
+                sender.sendMessage(new TextComponentTranslation("command.hbm.radvis.verify", v ? "on" : "off"));
             }
             case "verifyinterval" -> {
                 if (args.length < 2) {
-                    sender.sendMessage(new TextComponentString(getUsage(sender)));
+                    sender.sendMessage(new TextComponentTranslation("command.hbm.radvis.usage"));
                     return;
                 }
                 Integer v = parseIntSafe(args[1]);
                 if (v == null || v < 1) {
-                    sender.sendMessage(new TextComponentString("Invalid verifyInterval: " + args[1]));
+                    sender.sendMessage(new TextComponentTranslation("command.hbm.radvis.invalid_verify_interval", args[1]));
                     return;
                 }
                 cfg.verifyInterval = v;
-                sender.sendMessage(new TextComponentString("RadVis verifyInterval set to " + v + " ticks."));
+                sender.sendMessage(new TextComponentTranslation("command.hbm.radvis.verify_interval", v));
             }
             case "anchor" -> {
                 if (args.length < 2) {
-                    sender.sendMessage(new TextComponentString(getUsage(sender)));
+                    sender.sendMessage(new TextComponentTranslation("command.hbm.radvis.usage"));
                     return;
                 }
                 String subMode = args[1].toLowerCase();
                 if ("auto".equals(subMode)) {
                     cfg.focusAnchor = null;
-                    sender.sendMessage(new TextComponentString("RadVis anchor set to auto (player)."));
+                    sender.sendMessage(new TextComponentTranslation("command.hbm.radvis.anchor_auto"));
                 } else if ("here".equals(subMode)) {
                     if (sender instanceof EntityPlayer player) {
                         cfg.focusAnchor = player.getPosition();
                         cfg.focusEnabled = true;
-                        sender.sendMessage(new TextComponentString("RadVis anchor set to your position."));
+                        sender.sendMessage(new TextComponentTranslation("command.hbm.radvis.anchor_here"));
                     } else {
-                        sender.sendMessage(new TextComponentString("RadVis anchor requires a player."));
+                        sender.sendMessage(new TextComponentTranslation("command.hbm.radvis.anchor_player"));
                     }
                 } else {
                     try {
@@ -198,30 +186,30 @@ public class CommandRadVisClient extends CommandBase implements IClientCommand {
                        int z = Integer.parseInt(args[3]);
                        cfg.focusAnchor = new BlockPos(x, y, z);
                        cfg.focusEnabled = true;
-                       sender.sendMessage(new TextComponentString("RadVis anchor set to " + x + " " + y + " " + z + "."));
+                       sender.sendMessage(new TextComponentTranslation("command.hbm.radvis.anchor_coords", x, y, z));
                     } catch (NumberFormatException | ArrayIndexOutOfBoundsException e) {
-                        sender.sendMessage(new TextComponentString("Invalid anchor arguments. Usage: /radvis anchor <auto|here|x y z>"));
+                        sender.sendMessage(new TextComponentTranslation("command.hbm.radvis.invalid_anchor"));
                     }
                 }
             }
             case "reset" -> {
                 cfg.reset();
-                sender.sendMessage(new TextComponentString("RadVis configuration reset to defaults."));
+                sender.sendMessage(new TextComponentTranslation("command.hbm.radvis.reset"));
             }
             case "clearcaches" -> {
                 RadVisOverlay.clearCaches();
-                sender.sendMessage(new TextComponentString("RadVis caches cleared."));
+                sender.sendMessage(new TextComponentTranslation("command.hbm.radvis.caches_cleared"));
             }
             case "filterbox" -> {
                 if (args.length < 4) {
-                    sender.sendMessage(new TextComponentString(getUsage(sender)));
+                    sender.sendMessage(new TextComponentTranslation("command.hbm.radvis.usage"));
                     return;
                 }
                 Integer dx = parseIntSafe(args[1]);
                 Integer dy = parseIntSafe(args[2]);
                 Integer dz = parseIntSafe(args[3]);
                 if (dx == null || dy == null || dz == null) {
-                    sender.sendMessage(new TextComponentString("Invalid filterBox values."));
+                    sender.sendMessage(new TextComponentTranslation("command.hbm.radvis.invalid_filterbox"));
                     return;
                 }
                 dx = Math.max(0, dx);
@@ -234,9 +222,9 @@ public class CommandRadVisClient extends CommandBase implements IClientCommand {
                     cfg.focusAnchor = player.getPosition();
                 }
                 cfg.focusEnabled = !(dx == 0 && dy == 0 && dz == 0);
-                sender.sendMessage(new TextComponentString("RadVis filterBox set to " + dx + " " + dy + " " + dz + "."));
+                sender.sendMessage(new TextComponentTranslation("command.hbm.radvis.filterbox", dx, dy, dz));
             }
-            default -> sender.sendMessage(new TextComponentString(getUsage(sender)));
+            default -> sender.sendMessage(new TextComponentTranslation("command.hbm.radvis.usage"));
         }
     }
 

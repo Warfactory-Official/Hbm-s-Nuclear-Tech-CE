@@ -1,6 +1,8 @@
 package com.hbm.items.machine;
 
 import com.hbm.blocks.ModBlocks;
+import com.hbm.util.I18nUtil;
+import com.hbm.util.I18nUtil;
 import com.hbm.items.ModItems;
 import com.hbm.lib.HBMSoundHandler;
 import net.minecraft.block.Block;
@@ -49,7 +51,7 @@ public class ItemReactorSensor extends Item {
 										.setStyle(new Style().setColor(TextFormatting.DARK_AQUA)))
 								.appendSibling(new TextComponentString("] ")
 										.setStyle(new Style().setColor(TextFormatting.DARK_AQUA)))
-								.appendSibling(new TextComponentString("Position set!")
+								.appendSibling(new TextComponentTranslation("item.reactor_sensor.position_set")
 										.setStyle(new Style().setColor(TextFormatting.GREEN)))
 				);
 			}
@@ -70,11 +72,11 @@ public class ItemReactorSensor extends Item {
 	@Override
 	public void addInformation(ItemStack stack, World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
 		if(stack.getTagCompound() != null) {
-			tooltip.add("x: " + stack.getTagCompound().getInteger("x"));
-			tooltip.add("y: " + stack.getTagCompound().getInteger("y"));
-			tooltip.add("z: " + stack.getTagCompound().getInteger("z"));
+			tooltip.add(I18nUtil.resolveKey("item.reactor_sensor.position", "x", stack.getTagCompound().getInteger("x")));
+			tooltip.add(I18nUtil.resolveKey("item.reactor_sensor.position", "y", stack.getTagCompound().getInteger("y")));
+			tooltip.add(I18nUtil.resolveKey("item.reactor_sensor.position", "z", stack.getTagCompound().getInteger("z")));
 		} else {
-			tooltip.add("No reactor selected!");
+			tooltip.add(I18nUtil.resolveKey("tooltip.no_reactor_selected"));
 		}
 	}
 }

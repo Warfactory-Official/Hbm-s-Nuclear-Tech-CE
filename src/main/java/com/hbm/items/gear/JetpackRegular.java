@@ -1,6 +1,7 @@
 package com.hbm.items.gear;
 
 import com.hbm.capability.HbmCapability;
+import com.hbm.util.I18nUtil;
 import com.hbm.capability.HbmCapability.IHBMData;
 import com.hbm.handler.ArmorUtil;
 import com.hbm.handler.threading.PacketThreading;
@@ -34,7 +35,7 @@ public class JetpackRegular extends JetpackFueledBase {
 	
 	@Override
 	public void addInformation(ItemStack stack, World worldIn, List<String> tooltip, ITooltipFlag flagIn){
-		tooltip.add("Regular jetpack for simple upwards momentum.");
+		tooltip.add(I18nUtil.resolveKey("tooltip.regular_jetpack_for_simple_upwards_momentum"));
 		super.addInformation(stack, worldIn, tooltip, flagIn);
 	}
 

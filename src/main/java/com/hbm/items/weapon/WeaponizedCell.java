@@ -1,6 +1,7 @@
 package com.hbm.items.weapon;
 
 import com.hbm.config.BombConfig;
+import com.hbm.util.I18nUtil;
 import com.hbm.config.WeaponConfig;
 import com.hbm.entity.effect.EntityCloudFleijaRainbow;
 import com.hbm.entity.logic.EntityNukeExplosionMK3;
@@ -76,8 +77,8 @@ public class WeaponizedCell extends Item {
 	
 	@Override
 	public void addInformation(ItemStack stack, World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
-		tooltip.add("A charged energy cell, rigged to explode");
-		tooltip.add("when left on the floor for too long.");
+		tooltip.add(I18nUtil.resolveKey("tooltip.a_charged_energy_cell_rigged_to_explode"));
+		tooltip.add(I18nUtil.resolveKey("tooltip.when_left_on_the_floor_for_too_long"));
 		tooltip.add("§4[Rigged Star]");
 		tooltip.add(" §eRadius: "+BombConfig.riggedStarRange);
 		tooltip.add(" §8Fuse: "+(int)(BombConfig.riggedStarTicks*0.05)+"s");

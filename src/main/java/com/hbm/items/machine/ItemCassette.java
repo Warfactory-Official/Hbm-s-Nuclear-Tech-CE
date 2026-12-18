@@ -1,6 +1,7 @@
 package com.hbm.items.machine;
 
 import com.hbm.items.ModItems;
+import com.hbm.util.I18nUtil;
 import com.hbm.lib.HBMSoundHandler;
 import com.hbm.main.MainRegistry;
 import it.unimi.dsi.fastutil.ints.Int2ObjectArrayMap;
@@ -117,7 +118,7 @@ public class ItemCassette extends Item {
 		if(!(stack.getItem() instanceof ItemCassette))
 			return;
 
-		tooltip.add("Siren sound cassette:");
+		tooltip.add(I18nUtil.resolveKey("tooltip.siren_sound_cassette"));
 		tooltip.add("   Name: " + TrackType.byIndex(stack.getItemDamage()).getTrackTitle());
 		tooltip.add("   Type: " + TrackType.byIndex(stack.getItemDamage()).getType().name());
 		tooltip.add("   Volume: " + TrackType.byIndex(stack.getItemDamage()).getVolume());

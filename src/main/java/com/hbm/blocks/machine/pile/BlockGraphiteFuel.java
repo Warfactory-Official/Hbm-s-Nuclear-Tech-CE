@@ -15,6 +15,7 @@ import net.minecraft.util.EnumHand;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.Style;
 import net.minecraft.util.text.TextComponentString;
+import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
 
@@ -50,12 +51,12 @@ public class BlockGraphiteFuel extends BlockGraphiteDrilledTE implements IToolab
 			
 			if(tool == ToolType.HAND_DRILL) {
 				TileEntityPileFuel pile = (TileEntityPileFuel) world.getTileEntity(pos);
-				player.sendMessage(new TextComponentString("CP1 FUEL ASSEMBLY " + x + " " + y + " " + z).setStyle(new Style().setColor(TextFormatting.GOLD)));
-				player.sendMessage(new TextComponentString("HEAT: " + pile.heat + "/" + pile.maxHeat).setStyle(new Style().setColor(TextFormatting.YELLOW)));
-				player.sendMessage(new TextComponentString("DEPLETION: " + pile.progress + "/" + pile.maxProgress).setStyle(new Style().setColor(TextFormatting.YELLOW)));
-				player.sendMessage(new TextComponentString("FLUX: " + pile.lastNeutrons).setStyle(new Style().setColor(TextFormatting.YELLOW)));
+				player.sendMessage(new TextComponentTranslation("block.graphite.assembly", x, y, z).setStyle(new Style().setColor(TextFormatting.GOLD)));
+				player.sendMessage(new TextComponentTranslation("block.graphite.heat", pile.heat, pile.maxHeat).setStyle(new Style().setColor(TextFormatting.YELLOW)));
+				player.sendMessage(new TextComponentTranslation("block.graphite.depletion", pile.progress, pile.maxProgress).setStyle(new Style().setColor(TextFormatting.YELLOW)));
+				player.sendMessage(new TextComponentTranslation("block.graphite.flux", pile.lastNeutrons).setStyle(new Style().setColor(TextFormatting.YELLOW)));
 				if((meta & 8) == 8)
-					player.sendMessage(new TextComponentString("PU-239 RICH").setStyle(new Style().setColor(TextFormatting.DARK_GREEN)));
+					player.sendMessage(new TextComponentTranslation("block.graphite.pu239_rich").setStyle(new Style().setColor(TextFormatting.DARK_GREEN)));
 			}
 		}
 		

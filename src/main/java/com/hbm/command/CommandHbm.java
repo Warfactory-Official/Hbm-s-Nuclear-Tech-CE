@@ -216,7 +216,7 @@ public class CommandHbm extends CommandBase {
 							shader.uniform1i("particleData1", 3);
 							shader.uniform1i("particleData2", 4);
 						});
-						sender.sendMessage(new TextComponentString("Reloaded resources!"));
+						sender.sendMessage(new TextComponentTranslation("command.hbm.reload_resources"));
 					});
 					
 				}
@@ -319,7 +319,7 @@ public class CommandHbm extends CommandBase {
                         changed++;
                     }
                 }
-                sender.sendMessage(new TextComponentString("TomSaveData reset for " + changed + " loaded dimension(s)."));
+                sender.sendMessage(new TextComponentTranslation("command.hbm.tom.reset_all", changed));
                 return;
             }
             if (args.length >= 3) {
@@ -339,11 +339,11 @@ public class CommandHbm extends CommandBase {
                 }
 
                 resetTomSaveData(w);
-                sender.sendMessage(new TextComponentString("TomSaveData reset for dimension " + dimId + "."));
+                sender.sendMessage(new TextComponentTranslation("command.hbm.tom.reset_dimension", dimId));
                 return;
             }
             resetTomSaveData(sender.getEntityWorld());
-            sender.sendMessage(new TextComponentString("TomSaveData reset for current dimension."));
+            sender.sendMessage(new TextComponentTranslation("command.hbm.tom.reset_current"));
         } else {
             throw new CommandException("Unknown tom subcommand: " + args[1] + " (expected: reset)");
         }

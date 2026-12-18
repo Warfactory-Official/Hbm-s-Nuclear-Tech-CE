@@ -1,6 +1,7 @@
 package com.hbm.items.machine;
 
 import com.hbm.items.ModItems;
+import com.hbm.util.I18nUtil;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.entity.effect.EntityLightningBolt;
 import net.minecraft.entity.player.EntityPlayer;
@@ -39,7 +40,7 @@ public class ItemCapacitor extends Item {
 	@Override
 	public void addInformation(ItemStack stack, World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
 		if (this == ModItems.redcoil_capacitor) {
-			tooltip.add("Right-click a block to negate positive charge.");
+			tooltip.add(I18nUtil.resolveKey("tooltip.right_click_a_block_to_negate_positive_charge"));
 			tooltip.add("§b[Needed for Schrabidium Synthesis]");
 			int itemDura = getDura(stack);
 			tooltip.add(getColor(itemDura, dura) + itemDura + " §2/ " + dura);

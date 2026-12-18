@@ -1,6 +1,7 @@
 package com.hbm.items.tool;
 
 import com.hbm.blocks.ModBlocks;
+import com.hbm.util.I18nUtil;
 import com.hbm.items.ModItems;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.entity.item.EntityItem;
@@ -28,7 +29,7 @@ public class ItemMS extends Item {
 	
 	@Override
 	public void addInformation(ItemStack stack, World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
-		tooltip.add("Lost but not forgotten");
+		tooltip.add(I18nUtil.resolveKey("tooltip.lost_but_not_forgotten"));
 	}
 	
 	@Override

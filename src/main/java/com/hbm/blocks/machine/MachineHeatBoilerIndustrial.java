@@ -84,7 +84,7 @@ public class MachineHeatBoilerIndustrial extends BlockDummyable
           boiler.tanks[0].setTankType(type);
           boiler.markDirty();
           player.sendMessage(
-              new TextComponentString("Changed type to ")
+              new TextComponentTranslation("chat.changedTypeTo")
                   .appendSibling(new TextComponentTranslation(type.getConditionalName()))
                   .appendSibling(new TextComponentString("!"))
                   .setStyle(new Style().setColor(TextFormatting.YELLOW)));

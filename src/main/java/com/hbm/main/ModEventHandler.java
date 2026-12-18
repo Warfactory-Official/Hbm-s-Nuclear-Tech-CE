@@ -888,7 +888,7 @@ public class ModEventHandler {
             /// GHOST FIX START ///
 
             if (!Float.isFinite(player.getHealth()) || !Float.isFinite(player.getAbsorptionAmount())) {
-                player.sendMessage(new TextComponentString("Your health has been restored!"));
+                player.sendMessage(new TextComponentTranslation("message.health_restored"));
                 player.world.playSound(null, player.posX, player.posY, player.posZ, HBMSoundHandler.syringeUse, SoundCategory.PLAYERS, 1.0F, 1.0F);
                 player.setHealth(player.getMaxHealth());
                 player.setAbsorptionAmount(0);
@@ -1326,14 +1326,15 @@ public class ModEventHandler {
         if (event.player instanceof EntityPlayerMP player) {
 
             if (GeneralConfig.enableMOTD) {
-                player.sendMessage(new TextComponentString("Loaded world with Hbm's Nuclear Tech Mod " + Tags.VERSION + " for Minecraft 1.12.2!"));
+                player.sendMessage(new TextComponentTranslation("message.motd.loaded", Tags.VERSION));
                 if (HTTPHandler.newVersion && GeneralConfig.changelog) {
                     player.sendMessage(new TextComponentTranslation("chat.newver", HTTPHandler.versionNumber));
-                    player.sendMessage(new TextComponentString("Click ")
+                    player.sendMessage(new TextComponentTranslation("chat.newver.click")
                             .setStyle(new Style().setColor(TextFormatting.YELLOW))
+                            .appendSibling(new TextComponentTranslation("chat.newver.space"))
                             .appendSibling(new TextComponentString("[here]")
                                     .setStyle(new Style().setClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, "https://modrinth.com/mod/ntm-ce/versions")).setUnderlined(Boolean.TRUE).setColor(TextFormatting.RED))
-                            ).appendSibling(new TextComponentString(" to download!").setStyle(new Style().setColor(TextFormatting.YELLOW)))
+                            ).appendSibling(new TextComponentTranslation("chat.newver.download").setStyle(new Style().setColor(TextFormatting.YELLOW)))
                     );
                 }
             }

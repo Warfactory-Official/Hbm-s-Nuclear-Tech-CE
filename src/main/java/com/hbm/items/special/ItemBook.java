@@ -1,6 +1,7 @@
 package com.hbm.items.special;
 
 import com.hbm.inventory.container.ContainerBook;
+import com.hbm.util.I18nUtil;
 import com.hbm.inventory.gui.GUIBook;
 import com.hbm.items.ModItems;
 import com.hbm.main.MainRegistry;
@@ -32,7 +33,7 @@ public class ItemBook extends Item implements IGUIProvider {
 	
 	@Override
 	public void addInformation(ItemStack stack, World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
-		tooltip.add("Edition 4, gold lined pages");
+		tooltip.add(I18nUtil.resolveKey("tooltip.edition_4_gold_lined_pages"));
 	}
 	
 	@Override

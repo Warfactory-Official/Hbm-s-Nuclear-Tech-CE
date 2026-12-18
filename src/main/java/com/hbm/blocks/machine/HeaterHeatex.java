@@ -70,7 +70,7 @@ public class HeaterHeatex extends BlockDummyable implements ITooltipProvider, IL
             FluidType type = identifier.getType(world, pos.getX(), pos.getY(), pos.getZ(), player.getHeldItem(hand));
             boiler.tanksNew[0].setTankType(type);
             boiler.markDirty();
-            player.sendMessage(new TextComponentString("Changed type to ").setStyle(new Style().setColor(TextFormatting.YELLOW)).appendSibling(new TextComponentTranslation(type.getConditionalName())).appendSibling(new TextComponentString("!")));
+            player.sendMessage(new TextComponentTranslation("chat.changedTypeTo").setStyle(new Style().setColor(TextFormatting.YELLOW)).appendSibling(new TextComponentTranslation(type.getConditionalName())).appendSibling(new TextComponentString("!")));
         } else {
             int[] core = findCore(world, pos.getX(), pos.getY(), pos.getZ());
             if (core == null) return false;

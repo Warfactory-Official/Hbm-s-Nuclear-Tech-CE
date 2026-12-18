@@ -1,6 +1,7 @@
 package com.hbm.items.food;
 
 import com.hbm.config.VersatileConfig;
+import com.hbm.util.I18nUtil;
 import com.hbm.items.ModItems;
 import com.hbm.main.MainRegistry;
 import net.minecraft.client.util.ITooltipFlag;
@@ -81,32 +82,32 @@ public class ItemCanteen extends Item {
 	public void addInformation(ItemStack stack, World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
 		if(this == ModItems.canteen_13)
     	{
-			tooltip.add("Cooldown: 1 minute");
-			tooltip.add("Restores 2.5 hearts");
+			tooltip.add(I18nUtil.resolveKey("tooltip.cooldown_1_minute"));
+			tooltip.add(I18nUtil.resolveKey("tooltip.restores_2_5_hearts"));
 			tooltip.add("");
 			
     		if(MainRegistry.polaroidID == 11)
-    			tooltip.add("You sip a sip from your trusty Vault 13 SIPPP");
+			tooltip.add(I18nUtil.resolveKey("tooltip.you_sip_a_sip_from_your_trusty_vault_13_sippp"));
     		else
-    			tooltip.add("You take a sip from your trusty Vault 13 canteen.");
+			tooltip.add(I18nUtil.resolveKey("tooltip.you_take_a_sip_from_your_trusty_vault_13_canteen"));
     	}
     	if(this == ModItems.canteen_vodka)
     	{
-    		tooltip.add("Cooldown: 3 minutes");
-    		tooltip.add("Nausea I for 10 seconds");
-			tooltip.add("Strength III for 30 seconds");
+		tooltip.add(I18nUtil.resolveKey("tooltip.cooldown_3_minutes"));
+		tooltip.add(I18nUtil.resolveKey("tooltip.nausea_i_for_10_seconds"));
+			tooltip.add(I18nUtil.resolveKey("tooltip.strength_iii_for_30_seconds"));
 			tooltip.add("");
 			
     		if(MainRegistry.polaroidID == 11)
     			//list.add("Why sipp when you can succ?");
-    			tooltip.add("Time to get hammered & sickled!");
+			tooltip.add(I18nUtil.resolveKey("tooltip.time_to_get_hammered_sickled"));
     		else
-    			tooltip.add("Smells like disinfectant, tastes like disinfectant.");
+			tooltip.add(I18nUtil.resolveKey("tooltip.smells_like_disinfectant_tastes_like_disinfectant"));
     	}
     	if(this == ModItems.canteen_fab)
     	{
-    		tooltip.add("Cooldown: 2 minutes");
-    		tooltip.add("Engages the fab drive");
+		tooltip.add(I18nUtil.resolveKey("tooltip.cooldown_2_minutes"));
+		tooltip.add(I18nUtil.resolveKey("tooltip.engages_the_fab_drive"));
     	}
 	}
 }
