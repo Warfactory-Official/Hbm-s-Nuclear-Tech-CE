@@ -16,8 +16,8 @@ public class WeaponTab extends CreativeTabs {
 	@Override
     @SideOnly(Side.CLIENT)
 	public ItemStack createIcon() {
-		if(ModItems.gun_vortex != null){
-			return new ItemStack(ModItems.gun_vortex);
+		if(ModItems.gun_greasegun != null){
+			return new ItemStack(ModItems.gun_greasegun);
 		}
 		return new ItemStack(Items.IRON_PICKAXE);
 	}
